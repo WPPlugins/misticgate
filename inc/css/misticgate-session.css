@@ -1,0 +1,37 @@
+/* Session-expiry guidance. */
+#wp-auth-check-wrap.misticgate-session-check #wp-auth-check {
+	box-sizing: border-box;
+	width: min(480px, calc(100% - 32px));
+	left: 50%;
+	top: 64px;
+	bottom: auto;
+	max-height: calc(100vh - 96px);
+	margin: 0;
+	padding: 36px 0 20px;
+	transform: translateX(-50%);
+	overflow: auto;
+}
+
+#wp-auth-check-wrap.misticgate-session-check .wp-auth-check-close {
+	height: 44px;
+	width: 44px;
+}
+
+#wp-auth-check-wrap.misticgate-session-check .wp-auth-check-close:before {
+	line-height: 44px;
+}
+
+#wp-auth-check-wrap.misticgate-session-check h2 {
+	font-size: 20px;
+	line-height: 1.5;
+}
+
+#wp-auth-check-wrap.misticgate-session-check p {
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+
+#wp-auth-check-wrap.misticgate-session-check :focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
