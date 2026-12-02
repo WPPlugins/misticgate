@@ -63,6 +63,9 @@ final class MisticGate_Admin {
 		add_action( 'network_admin_notices', array( __CLASS__, 'show_setup_notice' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'show_protection_notice' ), 5 );
 		add_action( 'network_admin_notices', array( __CLASS__, 'show_protection_notice' ), 5 );
+		if ( PHP_VERSION_ID < 80300 ) {
+			add_action( 'all_admin_notices', array( __CLASS__, 'show_php_update_notice' ) );
+		}
 
 		add_action( 'admin_post_misticgate_enable', array( __CLASS__, 'handle_enable' ) );
 		add_action( 'admin_post_misticgate_disable', array( __CLASS__, 'handle_disable' ) );
@@ -80,6 +83,27 @@ final class MisticGate_Admin {
 
 		add_filter( 'plugin_action_links_' . plugin_basename( MISTICGATE_MAIN_FILE ), array( __CLASS__, 'add_site_action_link' ) );
 		add_filter( 'network_admin_plugin_action_links', array( __CLASS__, 'add_network_action_link' ), 10, 4 );
+	}
+
+	/**
+	 * Announces the next release's PHP requirement to affected administrators.
+	 *
+	 * @return void
+	 */
+	public static function show_php_update_notice() {
+		global $hook_suffix;
+
+		if ( 'plugins.php' !== $hook_suffix && ! in_array( $hook_suffix, self::$page_hooks, true ) ) {
+			return;
+		}
+		if ( ! current_user_can( is_network_admin() ? self::NETWORK_CAPABILITY : self::SITE_CAPABILITY ) ) {
+			return;
+		}
+
+		wp_admin_notice(
+			esc_html__( 'The next MisticGate update will require PHP 8.3 or later. MisticGate 1.0.1 still supports PHP 7.4 or later.', 'misticgate' ),
+			array( 'type' => 'info' )
+		);
 	}
 
 	// Initial setup: change only WordPress's successful, single-plugin activation redirect.
@@ -307,7 +331,7 @@ final class MisticGate_Admin {
 				<button type="button" class="wp-auth-check-close button-link"><span class="screen-reader-text"><?php esc_html_e( 'Close dialog', 'misticgate' ); ?></span></button>
 				<div class="wp-auth-fallback">
 					<h2 id="misticgate-session-title" class="wp-auth-fallback-expired" tabindex="-1"><?php esc_html_e( 'Your session has expired', 'misticgate' ); ?></h2>
-					<p id="misticgate-session-description"><?php esc_html_e( 'Open the WordPress login page from your saved MisticGate gate URL and log in again.', 'misticgate' ); ?></p>
+					<p id="misticgate-session-description"><?php esc_html_e( 'Use your MisticGate bookmark to open the WordPress login page and log in again.', 'misticgate' ); ?></p>
 				</div>
 			</div>
 		</div>
@@ -399,6 +423,13 @@ final class MisticGate_Admin {
 			return;
 		}
 
+		$damaged_url = self::damaged_settings_url();
+		if ( '' !== $damaged_url ) {
+			self::$protection_notice_shown = true;
+			echo '<div class="notice notice-error"><p><strong>MisticGate:</strong> ' . esc_html__( 'The saved gate settings are damaged. This gate stays closed until you switch to a new gate URL.', 'misticgate' ) . ' <a href="' . esc_url( $damaged_url ) . '">' . esc_html__( 'Open settings', 'misticgate' ) . '</a></p></div>';
+			return;
+		}
+
 		if ( is_multisite() && is_super_admin( get_current_user_id() ) && current_user_can( self::NETWORK_CAPABILITY ) ) {
 			$site_id = self::protection_gap_site_id();
 			if ( 0 === $site_id ) {
@@ -422,6 +453,34 @@ final class MisticGate_Admin {
 
 		self::$protection_notice_shown = true;
 		echo '<div class="notice notice-warning"><p><strong>MisticGate:</strong> ' . esc_html( $message ) . ' <a href="' . esc_url( $url ) . '">' . esc_html( $link_text ) . '</a></p></div>';
+	}
+
+	/**
+	 * Returns the settings page where the current user can replace damaged gate settings.
+	 *
+	 * @return string Settings page URL, or an empty string when nothing needs repair.
+	 */
+	private static function damaged_settings_url() {
+		if ( is_multisite() && is_super_admin( get_current_user_id() ) && current_user_can( self::NETWORK_CAPABILITY ) ) {
+			$network_settings = MisticGate_Network::get_settings();
+			if ( isset( $network_settings['damaged'] ) && MisticGate::is_active_on_site( get_main_site_id( get_current_network_id() ) ) ) {
+				return self::network_page_url();
+			}
+			if ( is_network_admin() ) {
+				return '';
+			}
+			$settings = MisticGate::get_settings();
+			if ( ! isset( $settings['damaged'] ) ) {
+				return '';
+			}
+			return MisticGate::is_active_on_site( get_main_site_id( get_current_network_id() ) ) ? self::network_page_url( get_current_blog_id() ) : self::site_page_url();
+		}
+
+		if ( is_network_admin() || ! current_user_can( self::SITE_CAPABILITY ) ) {
+			return '';
+		}
+		$settings = MisticGate::get_settings();
+		return isset( $settings['damaged'] ) ? self::site_page_url() : '';
 	}
 
 	/**
@@ -521,6 +580,8 @@ final class MisticGate_Admin {
 	 * @return void
 	 */
 	private static function render_network_site_list() {
+		MisticGate_Network::prepare_recovery();
+
 		$paged            = max( 1, self::query_integer( 'paged' ) );
 		$network_id       = get_current_network_id();
 		$offset           = ( $paged - 1 ) * self::SITES_PER_PAGE;
@@ -547,7 +608,7 @@ final class MisticGate_Admin {
 			<div class="misticgate-shell misticgate-shell-wide">
 				<header class="misticgate-header">
 					<div>
-						<p class="misticgate-kicker">MisticGate™ 1.0.0</p>
+						<p class="misticgate-kicker">MisticGate™ <?php echo esc_html( MISTICGATE_VERSION ); ?></p>
 						<h1><?php esc_html_e( 'Network gate', 'misticgate' ); ?></h1>
 						<p><?php esc_html_e( 'Manage the network gate and site gates.', 'misticgate' ); ?></p>
 					</div>
@@ -585,19 +646,23 @@ final class MisticGate_Admin {
 									$home_url          = $site_ready ? get_home_url( $network_site_id, '/' ) : $network_site->domain . $network_site->path;
 									$network_protected = $site_ready && MisticGate_Network::protects_site( $network_site_id, $network_settings );
 									$site_enabled      = $site_ready && MisticGate::protects_site( $network_site_id );
+									$site_settings     = $site_enabled ? MisticGate::get_site_settings( $network_site_id ) : array();
+									$site_damaged      = isset( $site_settings['damaged'] );
 									if ( ! $site_ready ) {
 										$status = __( 'Site not ready', 'misticgate' );
 									} elseif ( MisticGate::is_emergency_disabled() ) {
 										$status = __( 'Protection paused', 'misticgate' );
+									} elseif ( $site_damaged ) {
+										$status = __( 'Settings damaged', 'misticgate' );
 									} elseif ( $network_protected ) {
-										$status = $site_enabled ? __( 'Network + site gate', 'misticgate' ) : __( 'Network gate', 'misticgate' );
+										$status = $site_enabled ? __( 'Network and site gates', 'misticgate' ) : __( 'Network gate', 'misticgate' );
 									} else {
 										$status = $site_enabled ? __( 'Site gate', 'misticgate' ) : __( 'Not protected', 'misticgate' );
 									}
 									?>
 									<tr>
 										<td><strong><?php echo esc_html( '' !== $site_name ? $site_name : $home_url ); ?></strong><br><span class="misticgate-site-url"><?php echo esc_html( $home_url ); ?></span></td>
-										<td><span class="misticgate-table-status <?php echo ( $network_protected || $site_enabled ) ? 'is-enabled' : ''; ?>"><?php echo esc_html( $status ); ?></span></td>
+										<td><span class="misticgate-table-status <?php echo ( $network_protected || $site_enabled ) && ! $site_damaged ? 'is-enabled' : ''; ?>"><?php echo esc_html( $status ); ?></span></td>
 										<td class="misticgate-sites-action"><a class="button" href="<?php echo esc_url( self::network_page_url( $network_site_id ) ); ?>"><?php esc_html_e( 'Settings', 'misticgate' ); ?></a></td>
 									</tr>
 								<?php endforeach; ?>
@@ -667,7 +732,7 @@ final class MisticGate_Admin {
 			<div class="misticgate-shell<?php echo $network ? ' misticgate-shell-wide' : ''; ?>">
 				<header class="misticgate-header">
 					<div>
-						<p class="misticgate-kicker">MisticGate™ 1.0.0</p>
+						<p class="misticgate-kicker">MisticGate™ <?php echo esc_html( MISTICGATE_VERSION ); ?></p>
 						<h1><?php esc_html_e( 'Readme', 'misticgate' ); ?></h1>
 					</div>
 				</header>
@@ -701,7 +766,7 @@ final class MisticGate_Admin {
 						<p><?php esc_html_e( 'Keep the page open so you do not lose unsaved work. Open your gate bookmark in a new tab, log in there, then return to the original tab.', 'misticgate' ); ?></p>
 
 						<h2><?php esc_html_e( 'Changing the gate URL', 'misticgate' ); ?></h2>
-						<p><?php esc_html_e( 'Save the new URL as a bookmark before you switch. The current URL keeps working until you switch, and stops working after that.', 'misticgate' ); ?></p>
+						<p><?php esc_html_e( 'Bookmark the new URL before you switch. The current URL will stop working as soon as you switch.', 'misticgate' ); ?></p>
 
 						<h2><?php esc_html_e( 'Keep the gate URL private', 'misticgate' ); ?></h2>
 						<p><?php esc_html_e( 'Anyone with the gate URL can reach the login page. Do not share it, post it, or show it in screenshots. It can also appear in browser history and in server, CDN, or firewall access logs.', 'misticgate' ); ?></p>
@@ -745,14 +810,18 @@ final class MisticGate_Admin {
 		$current_url    = MisticGate_Network::gate_url( $settings['secret'] );
 		$pending_url    = MisticGate_Network::gate_url( $settings['pending_secret'] );
 		$network_active = MisticGate_Network::is_network_active();
+		$damaged        = isset( $settings['damaged'] );
 		$settings_id    = MisticGate::settings_fingerprint( $settings );
 		$status_enabled = MisticGate_Network::protects_site( get_main_site_id( get_current_network_id() ) );
 		$status_text    = $status_enabled
-			? ( $settings['protect_all_sites'] ? __( 'Protecting all login pages', 'misticgate' ) : __( 'Protecting main login page', 'misticgate' ) )
+			? ( $settings['protect_all_sites'] ? __( 'Protecting all login pages', 'misticgate' ) : __( 'Protecting the main site\'s login page', 'misticgate' ) )
 			: __( 'Disabled', 'misticgate' );
 
 		if ( MisticGate::is_emergency_disabled() ) {
 			$status_text = __( 'Protection paused', 'misticgate' );
+		} elseif ( $damaged ) {
+			$status_text    = __( 'Settings damaged', 'misticgate' );
+			$status_enabled = false;
 		} elseif ( $settings['enabled'] && $settings['protect_all_sites'] && ! $network_active ) {
 			$status_text    = __( 'Network activation required', 'misticgate' );
 			$status_enabled = false;
@@ -776,9 +845,9 @@ final class MisticGate_Admin {
 					<p class="misticgate-warning"><?php esc_html_e( 'Activate MisticGate for the network to protect login pages on all sites.', 'misticgate' ); ?></p>
 				<?php endif; ?>
 
-				<?php if ( ! MisticGate::is_valid_secret( $settings['secret'] ) ) : ?>
+				<?php if ( ! $damaged && ! MisticGate::is_valid_secret( $settings['secret'] ) ) : ?>
 					<p class="misticgate-warning"><span class="dashicons dashicons-warning" aria-hidden="true"></span><?php esc_html_e( 'Could not create a secure gate URL. Reload the page and try again.', 'misticgate' ); ?></p>
-				<?php elseif ( ! $settings['enabled'] ) : ?>
+				<?php elseif ( ! $damaged && ! $settings['enabled'] ) : ?>
 					<p><?php esc_html_e( 'Copy this URL and save it as a bookmark.', 'misticgate' ); ?></p>
 					<?php self::render_url_row( 'misticgate-network-current-url', $current_url, __( 'Copy URL', 'misticgate' ) ); ?>
 					<form class="misticgate-confirm-form" method="post" action="<?php echo esc_url( $form_action ); ?>">
@@ -787,14 +856,11 @@ final class MisticGate_Admin {
 						wp_nonce_field( 'misticgate_network_enable' );
 						self::render_settings_id( $settings_id );
 						?>
-						<?php if ( ! $network_active && $settings['protect_all_sites'] ) : ?>
-							<input type="hidden" name="protect_all_sites" value="1">
-						<?php endif; ?>
-						<label class="misticgate-check"><input type="checkbox" name="protect_all_sites" value="1"<?php checked( $settings['protect_all_sites'] ); ?><?php disabled( ! $network_active ); ?>><span><?php esc_html_e( 'Protect login pages on all sites', 'misticgate' ); ?></span></label>
+						<label class="misticgate-check"><input type="checkbox" name="protect_all_sites" value="1"<?php checked( $network_active && $settings['protect_all_sites'] ); ?><?php disabled( ! $network_active ); ?>><span><?php esc_html_e( 'Protect login pages on all sites', 'misticgate' ); ?></span></label>
 						<label class="misticgate-check"><input type="checkbox" name="bookmark_confirmed" value="1" data-misticgate-confirm><span><?php esc_html_e( 'I saved this URL as a bookmark', 'misticgate' ); ?></span></label>
 						<button type="submit" class="button button-primary" data-misticgate-submit><?php esc_html_e( 'Enable network gate', 'misticgate' ); ?></button>
 					</form>
-				<?php else : ?>
+				<?php elseif ( ! $damaged ) : ?>
 					<?php self::render_url_row( 'misticgate-network-current-url', $current_url, __( 'Copy URL', 'misticgate' ) ); ?>
 
 					<?php if ( ! MisticGate::is_valid_secret( $settings['pending_secret'] ) ) : ?>
@@ -806,7 +872,7 @@ final class MisticGate_Admin {
 								wp_nonce_field( 'misticgate_network_disable' );
 								self::render_settings_id( $settings_id );
 								?>
-								<button type="submit" class="button button-secondary button-link-delete" data-misticgate-confirm-message="<?php echo esc_attr__( 'Disable the network gate? Login-page protection from this gate will end. Site gates will not change.', 'misticgate' ); ?>"><?php esc_html_e( 'Disable network gate', 'misticgate' ); ?></button>
+								<button type="submit" class="button button-secondary button-link-delete" data-misticgate-confirm-message="<?php echo esc_attr__( 'Disable the network gate? It will stop protecting the login pages it covers. Site gates will not change.', 'misticgate' ); ?>"><?php esc_html_e( 'Disable network gate', 'misticgate' ); ?></button>
 							</form>
 						</div>
 					<?php endif; ?>
@@ -814,7 +880,11 @@ final class MisticGate_Admin {
 			</div>
 		</section>
 
-		<?php if ( $settings['enabled'] && MisticGate::is_valid_secret( $settings['pending_secret'] ) ) : ?>
+		<?php if ( $damaged ) : ?>
+			<?php self::render_recovery( $settings['pending_secret'], $pending_url, 'misticgate-network-pending-url', 'misticgate_network_activate_rotation', '', 0, $form_action, $settings_id ); ?>
+		<?php endif; ?>
+
+		<?php if ( ! $damaged && $settings['enabled'] && MisticGate::is_valid_secret( $settings['pending_secret'] ) ) : ?>
 			<section class="misticgate-card misticgate-card-pending">
 				<div class="misticgate-card-body">
 					<h2><?php esc_html_e( 'New network gate URL', 'misticgate' ); ?></h2>
@@ -845,7 +915,7 @@ final class MisticGate_Admin {
 			</section>
 		<?php endif; ?>
 		<?php
-		if ( $settings['enabled'] ) {
+		if ( ! $damaged && $settings['enabled'] ) {
 			self::render_exempt_roles( $settings, 'misticgate_network_exempt_roles', $form_action, $settings_id, '', 0, false );
 		}
 	}
@@ -862,6 +932,8 @@ final class MisticGate_Admin {
 	 * @return void
 	 */
 	private static function render_settings_page( $context, $site_id, $form_action, $site_name, $site_url ) {
+		MisticGate::prepare_recovery();
+
 		$settings          = MisticGate::get_settings();
 		$settings_id       = MisticGate::settings_fingerprint( $settings );
 		$site_enabled      = MisticGate::protects_site( $site_id );
@@ -871,10 +943,13 @@ final class MisticGate_Admin {
 		$network_protected = is_multisite() && MisticGate_Network::protects_current_site();
 		$status_enabled    = $site_enabled || $network_protected;
 		$status_text       = $site_enabled
-			? ( $network_protected ? __( 'Network + site gate', 'misticgate' ) : __( 'Site gate', 'misticgate' ) )
+			? ( $network_protected ? __( 'Network and site gates', 'misticgate' ) : __( 'Site gate', 'misticgate' ) )
 			: ( $network_protected ? __( 'Network gate', 'misticgate' ) : __( 'Not protected', 'misticgate' ) );
 		if ( MisticGate::is_emergency_disabled() ) {
 			$status_text = __( 'Protection paused', 'misticgate' );
+		} elseif ( isset( $settings['damaged'] ) ) {
+			$status_text    = __( 'Settings damaged', 'misticgate' );
+			$status_enabled = false;
 		}
 		?>
 		<div class="wrap misticgate-wrap">
@@ -884,7 +959,7 @@ final class MisticGate_Admin {
 				<?php endif; ?>
 				<header class="misticgate-header">
 					<div>
-						<p class="misticgate-kicker">MisticGate™ 1.0.0</p>
+						<p class="misticgate-kicker">MisticGate™ <?php echo esc_html( MISTICGATE_VERSION ); ?></p>
 						<h1><?php esc_html_e( 'Site gate', 'misticgate' ); ?></h1>
 						<?php if ( 'network' === $context ) : ?>
 							<p><strong><?php echo esc_html( '' !== $site_name ? $site_name : $site_url ); ?></strong><br><span class="misticgate-site-url"><?php echo esc_html( $site_url ); ?></span></p>
@@ -908,7 +983,9 @@ final class MisticGate_Admin {
 					<div class="misticgate-notice is-info" role="status"><?php esc_html_e( 'This site\'s login page is protected by the network gate. Add a site gate only if you need a separate bookmark for this site.', 'misticgate' ); ?></div>
 				<?php endif; ?>
 
-				<?php if ( ! MisticGate::is_valid_secret( $settings['secret'] ) ) : ?>
+				<?php if ( isset( $settings['damaged'] ) ) : ?>
+					<?php self::render_recovery( $settings['pending_secret'], $pending_url, 'misticgate-pending-url', 'misticgate_activate_rotation', $context, $site_id, $form_action, $settings_id ); ?>
+				<?php elseif ( ! MisticGate::is_valid_secret( $settings['secret'] ) ) : ?>
 					<section class="misticgate-card"><div class="misticgate-card-body"><h2><?php esc_html_e( 'Could not create a secure gate URL', 'misticgate' ); ?></h2><p><?php esc_html_e( 'The site gate is still disabled. Reload the page and try again.', 'misticgate' ); ?></p></div></section>
 				<?php elseif ( ! $settings['enabled'] ) : ?>
 					<?php self::render_initial_setup( $current_url, $context, $site_id, $form_action, $settings_id ); ?>
@@ -1023,6 +1100,52 @@ final class MisticGate_Admin {
 	}
 
 	/**
+	 * Outputs the steps that replace damaged gate settings with a new URL.
+	 *
+	 * @param string $pending_secret Prepared replacement secret.
+	 * @param string $pending_url    Prepared replacement URL.
+	 * @param string $url_id         ID of the URL field.
+	 * @param string $action         Action name.
+	 * @param string $context        Settings context: 'site', 'network', or an empty string for the network gate.
+	 * @param int    $site_id        Site ID.
+	 * @param string $form_action    Form action URL.
+	 * @param string $settings_id    Settings fingerprint.
+	 *
+	 * @return void
+	 */
+	private static function render_recovery( $pending_secret, $pending_url, $url_id, $action, $context, $site_id, $form_action, $settings_id ) {
+		$ready = MisticGate::is_valid_secret( $pending_secret );
+		?>
+		<section class="misticgate-card<?php echo $ready ? ' misticgate-card-pending' : ''; ?>">
+			<div class="misticgate-card-body">
+				<h2><?php esc_html_e( 'The saved gate settings are damaged', 'misticgate' ); ?></h2>
+				<?php if ( ! $ready ) : ?>
+					<p class="misticgate-warning"><span class="dashicons dashicons-warning" aria-hidden="true"></span><?php esc_html_e( 'Could not create a secure gate URL. Reload the page and try again.', 'misticgate' ); ?></p>
+				<?php else : ?>
+					<p><?php esc_html_e( 'This gate stays closed to protect the login page. Save the new URL as a bookmark, then switch to it.', 'misticgate' ); ?></p>
+					<?php self::render_url_row( $url_id, $pending_url, __( 'Copy new URL', 'misticgate' ) ); ?>
+
+					<form class="misticgate-confirm-form" method="post" action="<?php echo esc_url( $form_action ); ?>">
+						<input type="hidden" name="action" value="<?php echo esc_attr( $action ); ?>">
+						<input type="hidden" name="pending_id" value="<?php echo esc_attr( MisticGate::secret_fingerprint( $pending_secret ) ); ?>">
+						<?php
+						if ( '' === $context ) {
+							self::render_settings_id( $settings_id );
+						} else {
+							self::render_context_fields( $context, $site_id, $settings_id );
+						}
+						wp_nonce_field( $action );
+						?>
+						<label class="misticgate-check"><input type="checkbox" name="bookmark_confirmed" value="1" data-misticgate-confirm><span><?php esc_html_e( 'I saved the new URL as a bookmark', 'misticgate' ); ?></span></label>
+						<button type="submit" class="button button-primary" data-misticgate-submit><?php esc_html_e( 'Switch to new URL', 'misticgate' ); ?></button>
+					</form>
+				<?php endif; ?>
+			</div>
+		</section>
+		<?php
+	}
+
+	/**
 	 * Outputs the settings for logged-in users.
 	 *
 	 * @param array  $settings           Normalized settings.
@@ -1041,7 +1164,7 @@ final class MisticGate_Admin {
 		<section class="misticgate-card">
 			<div class="misticgate-card-body">
 				<h2><?php esc_html_e( 'Logged-in users', 'misticgate' ); ?></h2>
-				<p><?php esc_html_e( 'Logged-in administrators can open the login page without the gate. Other logged-in users must pass the gate unless you allow their role.', 'misticgate' ); ?></p>
+				<p><?php esc_html_e( 'Logged-in administrators can open the login page without going through the gate. Other logged-in users can skip the gate only if you select their role.', 'misticgate' ); ?></p>
 				<?php if ( $managed_by_network ) : ?>
 					<div class="misticgate-notice is-info" role="status"><?php esc_html_e( 'The network gate setting for logged-in users applies to this site.', 'misticgate' ); ?></div>
 				<?php else : ?>
@@ -1062,7 +1185,7 @@ final class MisticGate_Admin {
 							wp_nonce_field( $action );
 							?>
 							<fieldset class="misticgate-roles">
-								<legend class="screen-reader-text"><?php esc_html_e( 'Roles allowed without the gate', 'misticgate' ); ?></legend>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Roles that can skip the gate', 'misticgate' ); ?></legend>
 								<?php foreach ( $roles as $role => $role_name ) : ?>
 									<label class="misticgate-check"><input type="checkbox" name="exempt_roles[]" value="<?php echo esc_attr( $role ); ?>"<?php checked( in_array( $role, $settings['exempt_roles'], true ) ); ?>><span><?php echo esc_html( $role_name ); ?></span></label>
 								<?php endforeach; ?>
@@ -1071,7 +1194,7 @@ final class MisticGate_Admin {
 						</form>
 					<?php endif; ?>
 				<?php endif; ?>
-				<p class="misticgate-footnote"><?php esc_html_e( 'When a session expires, every user must pass the gate again.', 'misticgate' ); ?></p>
+				<p class="misticgate-footnote"><?php esc_html_e( 'When your session expires, you must use the gate again, regardless of your role.', 'misticgate' ); ?></p>
 			</div>
 		</section>
 		<?php
@@ -1203,8 +1326,8 @@ final class MisticGate_Admin {
 			'disabled'          => array( 'info', __( 'Site gate disabled. Network protection was not changed.', 'misticgate' ) ),
 			'pending'           => array( 'info', __( 'New URL created. The current URL still works until you switch.', 'misticgate' ) ),
 			'rotated'           => array( 'success', __( 'New URL enabled. The previous URL no longer works.', 'misticgate' ) ),
-			'cancelled'         => array( 'info', __( 'URL change cancelled.', 'misticgate' ) ),
-			'exemptions_saved'  => array( 'success', __( 'Setting for logged-in users saved.', 'misticgate' ) ),
+			'cancelled'         => array( 'info', __( 'URL change canceled.', 'misticgate' ) ),
+			'exemptions_saved'  => array( 'success', __( 'Settings for logged-in users saved.', 'misticgate' ) ),
 			'bookmark_required' => array( 'error', __( 'Confirm that you saved the URL as a bookmark.', 'misticgate' ) ),
 			'invalid_request'   => array( 'error', __( 'Could not complete the action. Reload the page and try again.', 'misticgate' ) ),
 			'generation_failed' => array( 'error', __( 'Could not create a secure URL. No settings were changed.', 'misticgate' ) ),
@@ -1232,8 +1355,8 @@ final class MisticGate_Admin {
 			'disabled'          => array( 'info', __( 'Network gate disabled. Site gates were not changed.', 'misticgate' ) ),
 			'pending'           => array( 'info', __( 'New network gate URL created. The current URL still works until you switch.', 'misticgate' ) ),
 			'rotated'           => array( 'success', __( 'New network gate URL enabled. The previous URL no longer works.', 'misticgate' ) ),
-			'cancelled'         => array( 'info', __( 'URL change cancelled.', 'misticgate' ) ),
-			'exemptions_saved'  => array( 'success', __( 'Setting for logged-in users saved.', 'misticgate' ) ),
+			'cancelled'         => array( 'info', __( 'URL change canceled.', 'misticgate' ) ),
+			'exemptions_saved'  => array( 'success', __( 'Settings for logged-in users saved.', 'misticgate' ) ),
 			'bookmark_required' => array( 'error', __( 'Confirm that you saved the URL as a bookmark.', 'misticgate' ) ),
 			'invalid_request'   => array( 'error', __( 'Could not complete the action. Reload the page and try again.', 'misticgate' ) ),
 			'generation_failed' => array( 'error', __( 'Could not create a secure URL. No settings were changed.', 'misticgate' ) ),
@@ -1265,7 +1388,7 @@ final class MisticGate_Admin {
 			} else {
 				$settings = MisticGate::get_settings();
 				$expected = $settings;
-				self::require_current_settings( $expected, $request );
+				self::require_current_settings( $expected, $request, $switched );
 				if ( ! MisticGate::is_valid_secret( $settings['secret'] ) ) {
 					$message = 'generation_failed';
 				} else {
@@ -1273,7 +1396,6 @@ final class MisticGate_Admin {
 					$settings['generation'] = MisticGate::next_generation( $settings['generation'] );
 					$settings['updated_at'] = time();
 					if ( self::save_settings( $settings, $expected ) ) {
-						MisticGate::invalidate_tickets();
 						self::clear_browser_access_if_local( $request );
 						$message = 'enabled';
 					} else {
@@ -1301,7 +1423,7 @@ final class MisticGate_Admin {
 		try {
 			$settings = MisticGate::get_settings();
 			$expected = $settings;
-			self::require_current_settings( $expected, $request );
+			self::require_current_settings( $expected, $request, $switched );
 			$settings['enabled']        = false;
 			$settings['pending_secret'] = '';
 			$settings['generation']     = MisticGate::next_generation( $settings['generation'] );
@@ -1331,7 +1453,7 @@ final class MisticGate_Admin {
 		try {
 			$settings = MisticGate::get_settings();
 			$expected = $settings;
-			self::require_current_settings( $expected, $request );
+			self::require_current_settings( $expected, $request, $switched );
 			if ( $settings['enabled'] ) {
 				if ( ! MisticGate::is_valid_secret( $settings['pending_secret'] ) ) {
 					try {
@@ -1369,20 +1491,22 @@ final class MisticGate_Admin {
 		try {
 			$settings = MisticGate::get_settings();
 			$expected = $settings;
-			self::require_current_settings( $expected, $request );
+			self::require_current_settings( $expected, $request, $switched );
+			$damaged = isset( $settings['damaged'] );
+			unset( $settings['damaged'], $expected['damaged'] );
 			if ( ! $request['bookmark_confirmed'] ) {
 				$message = 'bookmark_required';
 			} elseif (
-				$settings['enabled'] &&
+				( $settings['enabled'] || $damaged ) &&
 				MisticGate::is_valid_secret( $settings['pending_secret'] ) &&
 				hash_equals( MisticGate::secret_fingerprint( $settings['pending_secret'] ), $request['pending_id'] )
 			) {
+				$settings['enabled']        = true;
 				$settings['secret']         = $settings['pending_secret'];
 				$settings['pending_secret'] = '';
 				$settings['generation']     = MisticGate::next_generation( $settings['generation'] );
 				$settings['updated_at']     = time();
 				if ( self::save_settings( $settings, $expected ) ) {
-					MisticGate::invalidate_tickets();
 					self::clear_browser_access_if_local( $request );
 					$message = 'rotated';
 				} else {
@@ -1409,7 +1533,7 @@ final class MisticGate_Admin {
 		try {
 			$settings = MisticGate::get_settings();
 			$expected = $settings;
-			self::require_current_settings( $expected, $request );
+			self::require_current_settings( $expected, $request, $switched );
 			if (
 				MisticGate::is_valid_secret( $settings['pending_secret'] ) &&
 				hash_equals( MisticGate::secret_fingerprint( $settings['pending_secret'] ), $request['pending_id'] )
@@ -1438,7 +1562,7 @@ final class MisticGate_Admin {
 		try {
 			$settings = MisticGate::get_settings();
 			$expected = $settings;
-			self::require_current_settings( $expected, $request );
+			self::require_current_settings( $expected, $request, $switched );
 			if ( $settings['enabled'] ) {
 				$settings['exempt_roles'] = self::allowed_exempt_roles( $request['exempt_roles'] );
 				if ( $settings['exempt_roles'] === $expected['exempt_roles'] ) {
@@ -1480,7 +1604,6 @@ final class MisticGate_Admin {
 				$settings['generation']        = MisticGate::next_generation( $settings['generation'] );
 				$settings['updated_at']        = time();
 				if ( self::save_network_settings( $settings, $expected ) ) {
-					MisticGate_Network::invalidate_tickets();
 					MisticGate_Network::clear_access_cookies();
 					$message = 'enabled';
 				} else {
@@ -1565,20 +1688,26 @@ final class MisticGate_Admin {
 		$settings = MisticGate_Network::get_settings();
 		$expected = $settings;
 		self::require_current_settings( $expected, $request );
+		$damaged       = isset( $settings['damaged'] );
+		$scope_unknown = isset( $settings['scope_unknown'] );
+		unset( $settings['damaged'], $settings['scope_unknown'], $expected['damaged'], $expected['scope_unknown'] );
 		$message = 'invalid_request';
 		if ( ! $request['bookmark_confirmed'] ) {
 			$message = 'bookmark_required';
 		} elseif (
-			$settings['enabled'] &&
+			( $settings['enabled'] || $damaged ) &&
 			MisticGate::is_valid_secret( $settings['pending_secret'] ) &&
 			hash_equals( MisticGate::secret_fingerprint( $settings['pending_secret'] ), $request['pending_id'] )
 		) {
+			$settings['enabled']        = true;
 			$settings['secret']         = $settings['pending_secret'];
 			$settings['pending_secret'] = '';
 			$settings['generation']     = MisticGate::next_generation( $settings['generation'] );
 			$settings['updated_at']     = time();
+			if ( $scope_unknown ) {
+				$settings['protect_all_sites'] = true;
+			}
 			if ( self::save_network_settings( $settings, $expected ) ) {
-				MisticGate_Network::invalidate_tickets();
 				MisticGate_Network::clear_access_cookies();
 				$message = 'rotated';
 			} else {
@@ -1840,11 +1969,14 @@ final class MisticGate_Admin {
 	 *
 	 * @param array $settings Normalized settings.
 	 * @param array $request  Request data.
+	 * @param bool  $switched Whether the request switched to the target site.
 	 *
 	 * @return void
 	 */
-	private static function require_current_settings( $settings, $request ) {
+	private static function require_current_settings( $settings, $request, &$switched = false ) {
 		if ( ! hash_equals( MisticGate::settings_fingerprint( $settings ), $request['settings_id'] ) ) {
+			self::end_target_site( $switched );
+			$switched = false;
 			wp_die(
 				esc_html__( 'The settings changed. Return to MisticGate settings and reload the page.', 'misticgate' ),
 				'',

@@ -3,10 +3,10 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: MisticGate 1.0.0\n"
+"Project-Id-Version: MisticGate 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/misticgate\n"
-"POT-Creation-Date: 2026-11-02T01:13:29+00:00\n"
-"PO-Revision-Date: 2026-09-20 00:00+0000\n"
+"POT-Creation-Date: 2026-12-01T23:28:48+00:00\n"
+"PO-Revision-Date: 2026-12-02 08:28+0900\n"
 "Last-Translator: MistiCuantum\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -24,12 +24,11 @@ msgstr "MisticGate"
 #. Description of the plugin
 #: misticgate.php
 msgid ""
-"MisticGate puts a gate in front of your login page without changing its URL. "
-"Without the gate only you know, reaching the login page is very hard."
+"MisticGate adds a private gate to your login page without changing its URL. "
+"The login page is hard to reach without your gate URL."
 msgstr ""
-"MisticGate は、ログインページの URL を変えずに、その前にゲートを設置します。"
-"あなただけが知るゲートを通らなければ、ログインページにたどり着くことは困難で"
-"す。"
+"MisticGate はログインページの URL を変えずに、非公開のゲートを設けます。ゲート URL "
+"がわからないと、ログインページにたどり着くのは困難です。"
 
 #. Author of the plugin
 #: misticgate.php
@@ -41,26 +40,34 @@ msgstr "MistiCuantum"
 msgid "https://mitum.me"
 msgstr "https://mitum.me"
 
-#: inc/misticgate-admin.php:290 inc/misticgate-admin.php:806
-#: inc/misticgate-admin.php:821 inc/misticgate-admin.php:970
-#: inc/misticgate-admin.php:1003
+#: inc/misticgate-admin.php:104
+msgid ""
+"The next MisticGate update will require PHP 8.3 or later. MisticGate 1.0.1 "
+"still supports PHP 7.4 or later."
+msgstr ""
+"次回の更新から、MisticGate の動作には PHP 8.3 以上が必要になります。MisticGate 1.0.1 は引き続き PHP 7.4 "
+"以上に対応しています。"
+
+#: inc/misticgate-admin.php:291 inc/misticgate-admin.php:852
+#: inc/misticgate-admin.php:864 inc/misticgate-admin.php:1024
+#: inc/misticgate-admin.php:1057
 msgid "Copy URL"
 msgstr "URL をコピー"
 
-#: inc/misticgate-admin.php:291
+#: inc/misticgate-admin.php:292
 msgid "Copied"
 msgstr "コピーしました"
 
-#: inc/misticgate-admin.php:292
+#: inc/misticgate-admin.php:293
 msgid "URL copied. Save it as a bookmark."
 msgstr "URL をコピーしました。ブックマークに保存してください。"
 
-#: inc/misticgate-admin.php:293
+#: inc/misticgate-admin.php:294
 msgid "Could not copy automatically. Copy the selected URL manually."
 msgstr ""
 "自動でコピーできませんでした。選択された URL を手動でコピーしてください。"
 
-#: inc/misticgate-admin.php:294
+#: inc/misticgate-admin.php:295
 msgid ""
 "The new gate URL is not active yet. It will not work until you switch to it. "
 "Leave this page?"
@@ -68,82 +75,83 @@ msgstr ""
 "新しいゲート URL はまだ有効ではありません。切り替えるまで使用できません。この"
 "ページを離れますか ?"
 
-#: inc/misticgate-admin.php:330
+#: inc/misticgate-admin.php:331
 msgid "Close dialog"
 msgstr "ダイアログを閉じる"
 
-#: inc/misticgate-admin.php:332 inc/misticgate-gate.php:834
-#: inc/misticgate-gate.php:835
+#: inc/misticgate-admin.php:333 inc/misticgate-gate.php:947
+#: inc/misticgate-gate.php:948
 msgid "Your session has expired"
 msgstr "セッションの有効期限が切れました"
 
-#: inc/misticgate-admin.php:333 inc/misticgate-gate.php:834
+#: inc/misticgate-admin.php:334 inc/misticgate-gate.php:947
 msgid ""
-"Open the WordPress login page from your saved MisticGate gate URL and log in "
+"Use your MisticGate bookmark to open the WordPress login page and log in "
 "again."
-msgstr ""
-"保存している MisticGate のゲート URL からログインページを開き、再度ログインし"
-"てください。"
+msgstr "MisticGate のブックマークから WordPress のログインページを開き、もう一度ログインしてください。"
 
-#: inc/misticgate-admin.php:351 inc/misticgate-admin.php:368
-#: inc/misticgate-admin.php:624 inc/misticgate-admin.php:674
+#: inc/misticgate-admin.php:352 inc/misticgate-admin.php:369
+#: inc/misticgate-admin.php:666 inc/misticgate-admin.php:716
 msgid "Settings"
 msgstr "設定"
 
-#: inc/misticgate-admin.php:405
+#: inc/misticgate-admin.php:406
 msgid "Save the gate URL as a bookmark, then enable MisticGate."
 msgstr ""
 "ゲート URL をブックマークに保存してから、MisticGate を有効にしてください。"
 
-#: inc/misticgate-admin.php:405 inc/misticgate-admin.php:443
+#: inc/misticgate-admin.php:406 inc/misticgate-admin.php:429
+#: inc/misticgate-admin.php:451
 msgid "Open settings"
 msgstr "設定を開く"
 
-#: inc/misticgate-admin.php:421
+#: inc/misticgate-admin.php:422
 msgid ""
 "Protection is paused by MISTICGATE_DISABLE. Saved settings have not changed."
-msgstr ""
-"MISTICGATE_DISABLE により保護を停止しています。保存済みの設定は変更されていま"
-"せん。"
+msgstr "MISTICGATE_DISABLE により、保護を一時停止しています。保存済みの設定に変更はありません。"
 
-#: inc/misticgate-admin.php:430
+#: inc/misticgate-admin.php:429
+msgid ""
+"The saved gate settings are damaged. This gate stays closed until you switch "
+"to a new gate URL."
+msgstr "保存済みのゲート設定が破損しています。新しいゲート URL に切り替えるまで、このゲートは通れません。"
+
+#: inc/misticgate-admin.php:438
 msgid "Some sites in this network are not protected by MisticGate."
 msgstr "ネットワーク内に MisticGate で保護されていないサイトがあります。"
 
-#: inc/misticgate-admin.php:433
+#: inc/misticgate-admin.php:441
 msgid "Review protection"
 msgstr "保護設定を確認"
 
-#: inc/misticgate-admin.php:433
+#: inc/misticgate-admin.php:441
 msgid "Open network plugins"
 msgstr "ネットワークのプラグイン一覧を開く"
 
-#: inc/misticgate-admin.php:435
+#: inc/misticgate-admin.php:443
 msgid ""
 "Activate MisticGate on the main site or for the network to open network "
 "settings."
-msgstr ""
-"ネットワーク設定を開くには、メインサイトで MisticGate を有効にするか、ネット"
-"ワーク有効化してください。"
+msgstr "ネットワーク設定を開くには、MisticGate をメインサイトまたはネットワーク全体で有効化してください。"
 
-#: inc/misticgate-admin.php:441
+#: inc/misticgate-admin.php:449
 msgid "This site's login page is not protected by MisticGate."
 msgstr "このサイトのログインページは MisticGate で保護されていません。"
 
-#: inc/misticgate-admin.php:457 inc/misticgate-admin.php:1779
+#: inc/misticgate-admin.php:493 inc/misticgate-admin.php:1885
 msgid "You are not allowed to manage MisticGate."
 msgstr "MisticGate を管理する権限がありません。"
 
-#: inc/misticgate-admin.php:485 inc/misticgate-admin.php:1684
-#: inc/misticgate-admin.php:1763
+#: inc/misticgate-admin.php:521 inc/misticgate-admin.php:1790
+#: inc/misticgate-admin.php:1869
 msgid "You are not allowed to manage MisticGate network settings."
 msgstr "MisticGate のネットワーク設定を管理する権限がありません。"
 
-#: inc/misticgate-admin.php:502
+#: inc/misticgate-admin.php:538
 msgid "This site is no longer available in this network."
-msgstr "このサイトは現在のネットワークに存在しません。"
+msgstr "このサイトは、このネットワークでは利用できなくなりました。"
 
-#: inc/misticgate-admin.php:512 inc/misticgate-admin.php:1767
+#: inc/misticgate-admin.php:548 inc/misticgate-admin.php:1873
 msgid ""
 "This site is not ready. Finish creating or restoring it in WordPress before "
 "configuring MisticGate."
@@ -151,92 +159,95 @@ msgstr ""
 "このサイトはまだ利用できません。WordPress でサイトの作成または復元を完了して"
 "から、MisticGate を設定してください。"
 
-#: inc/misticgate-admin.php:574 inc/misticgate-admin.php:616
-#: inc/misticgate-admin.php:898
+#: inc/misticgate-admin.php:612 inc/misticgate-admin.php:658
+#: inc/misticgate-admin.php:947
 msgid "Network gate"
 msgstr "ネットワークゲート"
 
-#: inc/misticgate-admin.php:575
+#: inc/misticgate-admin.php:613
 msgid "Manage the network gate and site gates."
 msgstr "ネットワークゲートとサイト別ゲートを設定します。"
 
-#: inc/misticgate-admin.php:586
+#: inc/misticgate-admin.php:624
 msgid "Site gates"
 msgstr "サイト別ゲート"
 
-#: inc/misticgate-admin.php:590
+#: inc/misticgate-admin.php:628
 msgid "Add a site gate only when a separate bookmark is needed."
-msgstr "個別のブックマークが必要なサイトだけ、サイトゲートを追加します。"
+msgstr "個別のブックマークが必要なサイトにだけ、サイトゲートを追加してください。"
 
-#: inc/misticgate-admin.php:592
+#: inc/misticgate-admin.php:630
 msgid ""
 "Enable a site gate for each site that is not protected by the network gate."
-msgstr ""
-"ネットワークゲートで保護されていないサイトは、サイトゲートを有効にしてくださ"
-"い。"
+msgstr "ネットワークゲートで保護されていないサイトでは、サイトごとにゲートを有効にしてください。"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Site"
 msgstr "サイト"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Protection"
 msgstr "保護状態"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Action"
 msgstr "操作"
 
-#: inc/misticgate-admin.php:601
+#: inc/misticgate-admin.php:639
 msgid "No sites found."
 msgstr "サイトが見つかりません。"
 
-#: inc/misticgate-admin.php:612
+#: inc/misticgate-admin.php:652
 msgid "Site not ready"
 msgstr "サイトの準備未完了"
 
-#: inc/misticgate-admin.php:614 inc/misticgate-admin.php:778
-#: inc/misticgate-admin.php:900
+#: inc/misticgate-admin.php:654 inc/misticgate-admin.php:821
+#: inc/misticgate-admin.php:949
 msgid "Protection paused"
-msgstr "保護停止中"
+msgstr "保護を一時停止中"
 
-#: inc/misticgate-admin.php:616 inc/misticgate-admin.php:897
-msgid "Network + site gate"
-msgstr "ネットワーク + サイトゲート"
+#: inc/misticgate-admin.php:656 inc/misticgate-admin.php:823
+#: inc/misticgate-admin.php:951
+msgid "Settings damaged"
+msgstr "設定が破損しています"
 
-#: inc/misticgate-admin.php:618 inc/misticgate-admin.php:897
-#: inc/misticgate-admin.php:911
+#: inc/misticgate-admin.php:658 inc/misticgate-admin.php:946
+msgid "Network and site gates"
+msgstr "ネットワークゲートとサイトゲート"
+
+#: inc/misticgate-admin.php:660 inc/misticgate-admin.php:946
+#: inc/misticgate-admin.php:963
 msgid "Site gate"
 msgstr "サイトゲート"
 
-#: inc/misticgate-admin.php:618 inc/misticgate-admin.php:898
+#: inc/misticgate-admin.php:660 inc/misticgate-admin.php:947
 msgid "Not protected"
 msgstr "未保護"
 
-#: inc/misticgate-admin.php:642
+#: inc/misticgate-admin.php:684
 msgid "Previous"
 msgstr "前へ"
 
-#: inc/misticgate-admin.php:643
+#: inc/misticgate-admin.php:685
 msgid "Next"
 msgstr "次へ"
 
-#: inc/misticgate-admin.php:654 inc/misticgate-admin.php:944
+#: inc/misticgate-admin.php:696 inc/misticgate-admin.php:998
 msgid ""
 "HTTPS is not enabled. Use HTTPS before enabling MisticGate on a public site."
 msgstr ""
 "HTTPS が有効になっていません。公開サイトでは、MisticGate を有効にする前に "
 "HTTPS を設定してください。"
 
-#: inc/misticgate-admin.php:675 inc/misticgate-admin.php:694
+#: inc/misticgate-admin.php:717 inc/misticgate-admin.php:736
 msgid "Readme"
-msgstr "Readme"
+msgstr "使い方"
 
-#: inc/misticgate-admin.php:702
+#: inc/misticgate-admin.php:744
 msgid "Keep the standard login URL"
 msgstr "標準のログイン URL をそのまま使う"
 
-#: inc/misticgate-admin.php:703
+#: inc/misticgate-admin.php:745
 msgid ""
 "MisticGate protects the standard WordPress login URL without changing it. Do "
 "not combine it with plugins or server rules that change or hide the login "
@@ -248,31 +259,30 @@ msgstr ""
 "変更されたログイン URL は MisticGate では守れず、組み合わせるとログインできな"
 "くなることがあります。"
 
-#: inc/misticgate-admin.php:705
+#: inc/misticgate-admin.php:747
 msgid "If you cannot log in"
 msgstr "ログインできないとき"
 
-#: inc/misticgate-admin.php:706
+#: inc/misticgate-admin.php:748
 msgid ""
 "If you lost the gate URL, your bookmark stopped working after a domain or "
 "path change, or MisticGate cannot read its settings from the database, the "
 "recovery steps are the same."
 msgstr ""
-"ゲート URL をなくした、ドメインやパスの変更でブックマークが使えなくなった、"
-"MisticGate がデータベースから設定を読み込めない、いずれの場合も復旧の手順は同"
-"じです。"
+"ゲート URL を紛失した場合も、ドメインやパスの変更後にブックマークが使えなくなった場合も、MisticGate "
+"がデータベースから設定を読み込めない場合も、復旧手順は同じです。"
 
 #. translators: %s: PHP code to add to wp-config.php.
-#: inc/misticgate-admin.php:712
+#: inc/misticgate-admin.php:754
 #, php-format
 msgid "Add %s to wp-config.php."
 msgstr "%s を wp-config.php に追加します。"
 
-#: inc/misticgate-admin.php:717
+#: inc/misticgate-admin.php:759
 msgid "Log in from the standard login page."
 msgstr "標準のログインページからログインします。"
 
-#: inc/misticgate-admin.php:718
+#: inc/misticgate-admin.php:760
 msgid ""
 "Open the MisticGate settings, copy the gate URL or change it, and save it as "
 "a bookmark."
@@ -280,11 +290,11 @@ msgstr ""
 "MisticGate の設定を開き、ゲート URL をコピーするか変更して、ブックマークに保"
 "存します。"
 
-#: inc/misticgate-admin.php:719
+#: inc/misticgate-admin.php:761
 msgid "Remove the line from wp-config.php to turn protection back on."
 msgstr "追加した行を wp-config.php から削除して、保護を再開します。"
 
-#: inc/misticgate-admin.php:721
+#: inc/misticgate-admin.php:763
 msgid ""
 "You cannot open this page while you are locked out. Write these steps down "
 "somewhere you can find them."
@@ -292,35 +302,33 @@ msgstr ""
 "ログインできない状態では、このページは開けません。この手順は今のうちに、すぐ"
 "見られる場所に控えておいてください。"
 
-#: inc/misticgate-admin.php:723
+#: inc/misticgate-admin.php:765
 msgid "When your session expires"
 msgstr "セッションが切れたとき"
 
-#: inc/misticgate-admin.php:724
+#: inc/misticgate-admin.php:766
 msgid ""
 "Keep the page open so you do not lose unsaved work. Open your gate bookmark "
 "in a new tab, log in there, then return to the original tab."
 msgstr ""
-"保存していない作業を失わないよう、そのページは開いたままにしてください。新し"
-"いタブでゲートのブックマークを開いてログインし、元のタブに戻ります。"
+"作業中の内容が失われないよう、ページは開いたままにしてください。ゲートのブックマークを新しいタブで開き、そこでログインしてから元のタブに戻ってくださ"
+"い。"
 
-#: inc/misticgate-admin.php:726
+#: inc/misticgate-admin.php:768
 msgid "Changing the gate URL"
 msgstr "ゲート URL を変更するとき"
 
-#: inc/misticgate-admin.php:727
+#: inc/misticgate-admin.php:769
 msgid ""
-"Save the new URL as a bookmark before you switch. The current URL keeps "
-"working until you switch, and stops working after that."
-msgstr ""
-"切り替える前に、新しい URL をブックマークに保存してください。現在の URL は切"
-"り替えるまで使えますが、切り替えた後は使えなくなります。"
+"Bookmark the new URL before you switch. The current URL will stop working as "
+"soon as you switch."
+msgstr "新しい URL は、切り替える前にブックマークに保存してください。切り替えた時点で、それまでの URL は使えなくなります。"
 
-#: inc/misticgate-admin.php:729
+#: inc/misticgate-admin.php:771
 msgid "Keep the gate URL private"
 msgstr "ゲート URL を秘密にする"
 
-#: inc/misticgate-admin.php:730
+#: inc/misticgate-admin.php:772
 msgid ""
 "Anyone with the gate URL can reach the login page. Do not share it, post it, "
 "or show it in screenshots. It can also appear in browser history and in "
@@ -330,11 +338,11 @@ msgstr ""
 "せず、スクリーンショットにも写さないでください。ブラウザーの履歴や、サー"
 "バー、CDN、ファイアウォールのアクセスログにも残ることがあります。"
 
-#: inc/misticgate-admin.php:732
+#: inc/misticgate-admin.php:774
 msgid "Deactivating and deleting"
 msgstr "無効化と削除"
 
-#: inc/misticgate-admin.php:733
+#: inc/misticgate-admin.php:775
 msgid ""
 "Deactivating MisticGate keeps its settings. Deleting it removes all of its "
 "settings, including the gate URL. If you install it again, set up the gate "
@@ -344,173 +352,167 @@ msgstr ""
 "の設定が消えます。再びインストールした場合は、新しい URL でゲートを設定し直し"
 "てください。"
 
-#: inc/misticgate-admin.php:735
+#: inc/misticgate-admin.php:777
 msgid "Recommended setup"
 msgstr "推奨構成"
 
-#: inc/misticgate-admin.php:736
+#: inc/misticgate-admin.php:778
 msgid "MisticGate is the first layer, not the only one. Combine it with:"
 msgstr ""
 "MisticGate は最初の防御層であり、これだけで完結するものではありません。次のも"
 "のと組み合わせてください:"
 
-#: inc/misticgate-admin.php:738
+#: inc/misticgate-admin.php:780
 msgid ""
 "Two-factor authentication (2FA) from a security or 2FA plugin, especially "
 "for administrators."
-msgstr ""
-"セキュリティプラグインや2要素認証プラグインによる2要素認証 (2FA)。特に管理者"
-"には設定してください。"
+msgstr "セキュリティプラグインまたは2要素認証プラグインによる2要素認証 (2FA)。特に管理者に推奨します。"
 
-#: inc/misticgate-admin.php:739
+#: inc/misticgate-admin.php:781
 msgid ""
 "A login challenge, such as a math question or CAPTCHA, from a security "
 "plugin."
-msgstr ""
-"セキュリティプラグインによる、算数の問題や CAPTCHA などのログイン時の確認。"
+msgstr "セキュリティプラグインによるログイン時の確認 (計算問題や CAPTCHA など)。"
 
-#: inc/misticgate-admin.php:740
+#: inc/misticgate-admin.php:782
 msgid "HTTPS and strong, unique passwords."
 msgstr "HTTPS と、推測されにくく使い回さないパスワード。"
 
-#: inc/misticgate-admin.php:741
+#: inc/misticgate-admin.php:783
 msgid "Updates for WordPress, themes, and plugins."
 msgstr "WordPress 本体・テーマ・プラグインの更新。"
 
-#: inc/misticgate-admin.php:745
+#: inc/misticgate-admin.php:787
 msgid "Multisite"
 msgstr "マルチサイト"
 
-#: inc/misticgate-admin.php:747
+#: inc/misticgate-admin.php:789
 msgid ""
 "The network setting for logged-in users applies to every site that the "
 "network gate protects. It lists only the roles registered on the main site."
 msgstr ""
-"ログイン中のユーザーのネットワーク設定は、ネットワークゲートが保護するすべて"
-"のサイトに適用されます。選べるのはメインサイトに登録された権限グループだけで"
-"す。"
+"ログイン中のユーザーに対するネットワーク設定は、ネットワークゲートで保護されているすべてのサイトに適用されます。設定に表示されるのは、メインサイトに"
+"登録されている権限グループだけです。"
 
-#: inc/misticgate-admin.php:748
+#: inc/misticgate-admin.php:790
 msgid ""
 "A site with a mapped domain may need its own site gate, because gate cookies "
 "do not reach other domains."
 msgstr ""
-"独自ドメインを割り当てたサイトでは、ゲートの Cookie が他のドメインに届かない"
-"ため、そのサイト専用のサイトゲートが必要になる場合があります。"
+"ゲートの Cookie は別のドメインには送信されないため、独自ドメインを割り当てたサイトでは専用のサイトゲートが必要になる場合があります。"
 
-#: inc/misticgate-admin.php:774
+#: inc/misticgate-admin.php:817
 msgid "Protecting all login pages"
 msgstr "全サイトのログインページを保護中"
 
-#: inc/misticgate-admin.php:774
-msgid "Protecting main login page"
+#: inc/misticgate-admin.php:817
+msgid "Protecting the main site's login page"
 msgstr "メインサイトのログインページを保護中"
 
-#: inc/misticgate-admin.php:775
+#: inc/misticgate-admin.php:818
 msgid "Disabled"
 msgstr "無効"
 
-#: inc/misticgate-admin.php:780
+#: inc/misticgate-admin.php:826
 msgid "Network activation required"
-msgstr "ネットワーク有効化が必要"
+msgstr "ネットワーク全体での有効化が必要"
 
-#: inc/misticgate-admin.php:790
+#: inc/misticgate-admin.php:836
 msgid "Network gate URL"
 msgstr "ネットワークゲート URL"
 
-#: inc/misticgate-admin.php:791
+#: inc/misticgate-admin.php:837
 msgid "This URL opens the WordPress login page."
 msgstr "この URL を開くと、WordPress のログインページが表示されます。"
 
-#: inc/misticgate-admin.php:799 inc/misticgate-admin.php:1692
+#: inc/misticgate-admin.php:845 inc/misticgate-admin.php:1798
 msgid ""
 "Activate MisticGate for the network to protect login pages on all sites."
 msgstr ""
 "全サイトのログインページを保護するには、MisticGate をネットワークで有効化して"
 "ください。"
 
-#: inc/misticgate-admin.php:803
+#: inc/misticgate-admin.php:849 inc/misticgate-admin.php:1123
 msgid "Could not create a secure gate URL. Reload the page and try again."
 msgstr ""
 "安全なゲート URL を生成できませんでした。ページを再読み込みして、もう一度お試"
 "しください。"
 
-#: inc/misticgate-admin.php:805 inc/misticgate-admin.php:969
+#: inc/misticgate-admin.php:851 inc/misticgate-admin.php:1023
 msgid "Copy this URL and save it as a bookmark."
 msgstr "この URL をコピーして、ブックマークに保存してください。"
 
-#: inc/misticgate-admin.php:816
+#: inc/misticgate-admin.php:859
 msgid "Protect login pages on all sites"
 msgstr "すべてのサイトのログインページを保護する"
 
-#: inc/misticgate-admin.php:817 inc/misticgate-admin.php:976
+#: inc/misticgate-admin.php:860 inc/misticgate-admin.php:1030
 msgid "I saved this URL as a bookmark"
 msgstr "この URL をブックマークに保存しました"
 
-#: inc/misticgate-admin.php:818
+#: inc/misticgate-admin.php:861
 msgid "Enable network gate"
 msgstr "ネットワークゲートを有効にする"
 
-#: inc/misticgate-admin.php:825 inc/misticgate-admin.php:1007
+#: inc/misticgate-admin.php:868 inc/misticgate-admin.php:1061
 msgid "Change URL"
 msgstr "URL を変更"
 
-#: inc/misticgate-admin.php:832
+#: inc/misticgate-admin.php:875
 msgid ""
-"Disable the network gate? Login-page protection from this gate will end. "
+"Disable the network gate? It will stop protecting the login pages it covers. "
 "Site gates will not change."
-msgstr ""
-"ネットワークゲートを無効にしますか ? このゲートによるログインページの保護は解"
-"除されます。サイトゲートは変更されません。"
+msgstr "ネットワークゲートを無効にしますか ? このゲートは対象のログインページを保護しなくなります。サイトゲートの設定は変わりません。"
 
-#: inc/misticgate-admin.php:832
+#: inc/misticgate-admin.php:875
 msgid "Disable network gate"
 msgstr "ネットワークゲートを無効にする"
 
-#: inc/misticgate-admin.php:843
+#: inc/misticgate-admin.php:890
 msgid "New network gate URL"
 msgstr "新しいネットワークゲート URL"
 
-#: inc/misticgate-admin.php:844 inc/misticgate-admin.php:1023
+#: inc/misticgate-admin.php:891 inc/misticgate-admin.php:1077
 msgid ""
 "Save the new URL as a bookmark. The current URL will keep working until you "
 "switch."
-msgstr ""
-"新しい URL をブックマークに保存してください。切り替えるまでは現在の URL も使"
-"えます。"
+msgstr "新しい URL をブックマークに保存してください。切り替えるまでは、現在の URL が引き続き使えます。"
 
-#: inc/misticgate-admin.php:845 inc/misticgate-admin.php:1024
+#: inc/misticgate-admin.php:892 inc/misticgate-admin.php:1078
+#: inc/misticgate-admin.php:1126
 msgid "Copy new URL"
 msgstr "新しい URL をコピー"
 
-#: inc/misticgate-admin.php:854 inc/misticgate-admin.php:1031
+#: inc/misticgate-admin.php:901 inc/misticgate-admin.php:1085
+#: inc/misticgate-admin.php:1139
 msgid "I saved the new URL as a bookmark"
 msgstr "新しい URL をブックマークに保存しました"
 
-#: inc/misticgate-admin.php:855 inc/misticgate-admin.php:1032
+#: inc/misticgate-admin.php:902 inc/misticgate-admin.php:1086
+#: inc/misticgate-admin.php:1140
 msgid "Switch to new URL"
 msgstr "新しい URL に切り替える"
 
-#: inc/misticgate-admin.php:865 inc/misticgate-admin.php:1040
+#: inc/misticgate-admin.php:912 inc/misticgate-admin.php:1094
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: inc/misticgate-admin.php:906
+#: inc/misticgate-admin.php:958
 msgid "Back to site list"
 msgstr "サイト一覧へ戻る"
 
-#: inc/misticgate-admin.php:915
+#: inc/misticgate-admin.php:967
 msgid "This URL opens this site's login page."
 msgstr "この URL を開くと、このサイトのログインページが表示されます。"
 
-#: inc/misticgate-admin.php:928
+#: inc/misticgate-admin.php:980
 msgid ""
 "MisticGate is not active on this site. Activate it to apply these settings."
 msgstr ""
 "このサイトでは MisticGate が有効になっていません。設定を適用するには有効にし"
 "てください。"
 
-#: inc/misticgate-admin.php:931
+#: inc/misticgate-admin.php:983
 msgid ""
 "This site's login page is protected by the network gate. Add a site gate "
 "only if you need a separate bookmark for this site."
@@ -518,129 +520,137 @@ msgstr ""
 "このサイトのログインページはネットワークゲートで保護されています。個別のブッ"
 "クマークが必要な場合だけ、サイトゲートを追加してください。"
 
-#: inc/misticgate-admin.php:935
+#: inc/misticgate-admin.php:989
 msgid "Could not create a secure gate URL"
 msgstr "安全なゲート URL を生成できませんでした"
 
-#: inc/misticgate-admin.php:935
+#: inc/misticgate-admin.php:989
 msgid "The site gate is still disabled. Reload the page and try again."
 msgstr ""
 "サイトゲートは無効のままです。ページを再読み込みして、もう一度お試しくださ"
 "い。"
 
-#: inc/misticgate-admin.php:968
+#: inc/misticgate-admin.php:1022
 msgid "Set up site gate"
 msgstr "サイトゲートを設定"
 
-#: inc/misticgate-admin.php:977
+#: inc/misticgate-admin.php:1031
 msgid "Enable site gate"
 msgstr "サイトゲートを有効にする"
 
-#: inc/misticgate-admin.php:1001
+#: inc/misticgate-admin.php:1055
 msgid "Site gate URL"
 msgstr "サイトゲート URL"
 
-#: inc/misticgate-admin.php:1002
+#: inc/misticgate-admin.php:1056
 msgid "Use this bookmark to open this site's login page."
 msgstr "このブックマークから、このサイトのログインページを開けます。"
 
-#: inc/misticgate-admin.php:1012
+#: inc/misticgate-admin.php:1066
 msgid ""
 "Disable this site gate? This bookmark will stop working. Network protection "
 "will not change."
-msgstr ""
-"このサイトゲートを無効にしますか ? このブックマークは使えなくなります。ネット"
-"ワーク保護は変更されません。"
+msgstr "このサイトゲートを無効にしますか ? このブックマークは使えなくなります。ネットワークの保護には影響しません。"
 
-#: inc/misticgate-admin.php:1012
+#: inc/misticgate-admin.php:1066
 msgid "Disable site gate"
 msgstr "サイトゲートを無効にする"
 
-#: inc/misticgate-admin.php:1022
+#: inc/misticgate-admin.php:1076
 msgid "New site gate URL"
 msgstr "新しいサイトゲート URL"
 
-#: inc/misticgate-admin.php:1066
+#: inc/misticgate-admin.php:1121
+msgid "The saved gate settings are damaged"
+msgstr "保存済みのゲート設定が破損しています"
+
+#: inc/misticgate-admin.php:1125
+msgid ""
+"This gate stays closed to protect the login page. Save the new URL as a "
+"bookmark, then switch to it."
+msgstr ""
+"ログインページを保護するため、このゲートは閉じたままです。新しい URL をブックマークに保存してから、その URL に切り替えてください。"
+
+#: inc/misticgate-admin.php:1166
 msgid "Logged-in users"
 msgstr "ログイン中のユーザー"
 
-#: inc/misticgate-admin.php:1067
+#: inc/misticgate-admin.php:1167
 msgid ""
-"Logged-in administrators can open the login page without the gate. Other "
-"logged-in users must pass the gate unless you allow their role."
+"Logged-in administrators can open the login page without going through the "
+"gate. Other logged-in users can skip the gate only if you select their role."
 msgstr ""
-"ログイン中の管理者は、ゲートを通らずにログインページを開けます。ほかのログイ"
-"ン中のユーザーは、その権限グループを許可しない限りゲートを通る必要がありま"
-"す。"
+"ログイン中の管理者は、ゲートを通らずにログインページを開けます。それ以外のログイン中のユーザーは、ここで選択した権限グループに属する場合のみ、ゲート"
+"の通過を省略できます。"
 
-#: inc/misticgate-admin.php:1069
+#: inc/misticgate-admin.php:1169
 msgid "The network gate setting for logged-in users applies to this site."
-msgstr ""
-"このサイトには、ネットワークゲートのログイン中のユーザー設定が適用されます。"
+msgstr "このサイトでは、ログイン中のユーザーに対してネットワークゲートの設定が適用されます。"
 
-#: inc/misticgate-admin.php:1072
+#: inc/misticgate-admin.php:1172
 msgid "This setting applies to every site that the network gate protects."
 msgstr "この設定は、ネットワークゲートが保護するすべてのサイトに適用されます。"
 
-#: inc/misticgate-admin.php:1075
+#: inc/misticgate-admin.php:1175
 msgid "No other roles are available."
 msgstr "ほかに選べる権限グループはありません。"
 
-#: inc/misticgate-admin.php:1088
-msgid "Roles allowed without the gate"
-msgstr "ゲートなしで許可する権限グループ"
+#: inc/misticgate-admin.php:1188
+msgid "Roles that can skip the gate"
+msgstr "ゲートの通過を省略できる権限グループ"
 
-#: inc/misticgate-admin.php:1093
+#: inc/misticgate-admin.php:1193
 msgid "Save"
 msgstr "保存"
 
-#: inc/misticgate-admin.php:1097
-msgid "When a session expires, every user must pass the gate again."
-msgstr ""
-"セッションが切れたら、すべてのユーザーがもう一度ゲートを通る必要があります。"
+#: inc/misticgate-admin.php:1197
+msgid ""
+"When your session expires, you must use the gate again, regardless of your "
+"role."
+msgstr "セッションが切れたら、権限グループにかかわらず、もう一度ゲートを通る必要があります。"
 
-#: inc/misticgate-admin.php:1130
+#: inc/misticgate-admin.php:1230
 msgid "Gate URL"
 msgstr "ゲート URL"
 
-#: inc/misticgate-admin.php:1225
+#: inc/misticgate-admin.php:1325
 msgid "Site gate enabled."
 msgstr "サイトゲートを有効にしました。"
 
-#: inc/misticgate-admin.php:1226
+#: inc/misticgate-admin.php:1326
 msgid "Site gate disabled. Network protection was not changed."
 msgstr "サイトゲートを無効にしました。ネットワーク保護は変更していません。"
 
-#: inc/misticgate-admin.php:1227
+#: inc/misticgate-admin.php:1327
 msgid "New URL created. The current URL still works until you switch."
 msgstr "新しい URL を発行しました。切り替えるまでは現在の URL を使用できます。"
 
-#: inc/misticgate-admin.php:1228
+#: inc/misticgate-admin.php:1328
 msgid "New URL enabled. The previous URL no longer works."
 msgstr "新しい URL に切り替えました。以前の URL は使用できません。"
 
-#: inc/misticgate-admin.php:1229 inc/misticgate-admin.php:1258
-msgid "URL change cancelled."
+#: inc/misticgate-admin.php:1329 inc/misticgate-admin.php:1358
+msgid "URL change canceled."
 msgstr "URL の変更をキャンセルしました。"
 
-#: inc/misticgate-admin.php:1230 inc/misticgate-admin.php:1259
-msgid "Setting for logged-in users saved."
-msgstr "ログイン中のユーザー設定を保存しました。"
+#: inc/misticgate-admin.php:1330 inc/misticgate-admin.php:1359
+msgid "Settings for logged-in users saved."
+msgstr "ログイン中のユーザーに関する設定を保存しました。"
 
-#: inc/misticgate-admin.php:1231 inc/misticgate-admin.php:1260
+#: inc/misticgate-admin.php:1331 inc/misticgate-admin.php:1360
 msgid "Confirm that you saved the URL as a bookmark."
 msgstr "URL をブックマークに保存したことを確認してください。"
 
-#: inc/misticgate-admin.php:1232 inc/misticgate-admin.php:1261
+#: inc/misticgate-admin.php:1332 inc/misticgate-admin.php:1361
 msgid "Could not complete the action. Reload the page and try again."
 msgstr ""
 "処理を完了できませんでした。ページを再読み込みして、もう一度お試しください。"
 
-#: inc/misticgate-admin.php:1233 inc/misticgate-admin.php:1262
+#: inc/misticgate-admin.php:1333 inc/misticgate-admin.php:1362
 msgid "Could not create a secure URL. No settings were changed."
 msgstr "安全な URL を生成できませんでした。設定は変更していません。"
 
-#: inc/misticgate-admin.php:1234
+#: inc/misticgate-admin.php:1334
 msgid ""
 "Could not save the settings. Another change may have been made. Reload the "
 "page and try again."
@@ -648,27 +658,27 @@ msgstr ""
 "設定を保存できませんでした。別の変更が行われた可能性があります。ページを再読"
 "み込みして、もう一度操作してください。"
 
-#: inc/misticgate-admin.php:1254
+#: inc/misticgate-admin.php:1354
 msgid "Network gate enabled."
 msgstr "ネットワークゲートを有効にしました。"
 
-#: inc/misticgate-admin.php:1255
+#: inc/misticgate-admin.php:1355
 msgid "Network gate disabled. Site gates were not changed."
 msgstr "ネットワークゲートを無効にしました。サイトゲートは変更していません。"
 
-#: inc/misticgate-admin.php:1256
+#: inc/misticgate-admin.php:1356
 msgid ""
 "New network gate URL created. The current URL still works until you switch."
 msgstr ""
 "新しいネットワークゲート URL を発行しました。切り替えるまでは現在の URL を使"
 "用できます。"
 
-#: inc/misticgate-admin.php:1257
+#: inc/misticgate-admin.php:1357
 msgid "New network gate URL enabled. The previous URL no longer works."
 msgstr ""
 "新しいネットワークゲート URL に切り替えました。以前の URL は使用できません。"
 
-#: inc/misticgate-admin.php:1263
+#: inc/misticgate-admin.php:1363
 msgid ""
 "Could not save the network gate settings. Another change may have been made. "
 "Reload the page and try again."
@@ -676,24 +686,24 @@ msgstr ""
 "ネットワークゲートの設定を保存できませんでした。別の変更が行われた可能性があ"
 "ります。ページを再読み込みして、もう一度操作してください。"
 
-#: inc/misticgate-admin.php:1676 inc/misticgate-admin.php:1744
+#: inc/misticgate-admin.php:1782 inc/misticgate-admin.php:1850
 msgid "A POST request is required."
 msgstr "POST リクエストが必要です。"
 
-#: inc/misticgate-admin.php:1872
+#: inc/misticgate-admin.php:1981
 msgid ""
 "The settings changed. Return to MisticGate settings and reload the page."
 msgstr ""
 "設定が変更されています。MisticGate の設定画面に戻り、再読み込みしてください。"
 
-#: inc/misticgate-gate.php:576 inc/misticgate-network.php:602
+#: inc/misticgate-gate.php:672 inc/misticgate-network.php:805
 msgid "Taking you to the login page"
 msgstr "ログインページへ移動中"
 
-#: inc/misticgate-gate.php:583 inc/misticgate-network.php:609
+#: inc/misticgate-gate.php:677 inc/misticgate-network.php:810
 msgid "Taking you to the login page."
 msgstr "ログインページへ移動しています。"
 
-#: inc/misticgate-gate.php:585 inc/misticgate-network.php:611
+#: inc/misticgate-gate.php:679 inc/misticgate-network.php:812
 msgid "Continue to the login page"
 msgstr "ログインページへ進む"

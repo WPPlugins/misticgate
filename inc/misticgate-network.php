@@ -18,7 +18,7 @@ final class MisticGate_Network {
 	const GATE_SLUG            = 'misticgate-network';
 	const GATE_QUERY_KEY       = 'misticgate_network';
 	const TICKET_TTL           = 120;
-	const PASS_TTL             = 1800;
+	const PASS_TTL             = 300;
 
 	/**
 	 * Whether this request issued a network login pass.
@@ -91,7 +91,7 @@ final class MisticGate_Network {
 		$network_id = get_current_network_id();
 		self::remove_duplicate_settings( $network_id );
 		$current = self::read_stored_settings( $network_id );
-		if ( is_array( $current ) && MisticGate::is_valid_secret( isset( $current['secret'] ) ? $current['secret'] : '' ) ) {
+		if ( null === $current || self::is_damaged( $current ) || ( is_array( $current ) && MisticGate::is_valid_secret( isset( $current['secret'] ) ? $current['secret'] : '' ) ) ) {
 			return;
 		}
 
@@ -112,7 +112,14 @@ final class MisticGate_Network {
 		);
 
 		if ( false === $current ) {
-			add_network_option( $network_id, self::OPTION_NAME, $settings );
+			global $wpdb;
+
+			$suppress = $wpdb->suppress_errors( true );
+			try {
+				add_network_option( $network_id, self::OPTION_NAME, $settings );
+			} finally {
+				$wpdb->suppress_errors( $suppress );
+			}
 		} else {
 			self::save_settings( $settings, self::normalize_settings( $current ) );
 		}
@@ -135,6 +142,7 @@ final class MisticGate_Network {
 		}
 
 		if (
+			isset( $settings['damaged'] ) ||
 			! MisticGate::is_valid_secret( $candidate ) ||
 			! MisticGate::is_valid_secret( $settings['secret'] ) ||
 			! hash_equals( $settings['secret'], $candidate )
@@ -181,7 +189,11 @@ final class MisticGate_Network {
 			return false;
 		}
 
-		$settings   = self::get_settings();
+		$settings = self::get_settings();
+		if ( isset( $settings['damaged'] ) ) {
+			return false;
+		}
+
 		$generation = self::token_generation( $settings['secret'], $settings['generation'] );
 		$key        = self::signing_key( $settings['secret'], $settings['generation'] );
 
@@ -234,6 +246,9 @@ final class MisticGate_Network {
 			return false;
 		}
 		$settings = null === $settings ? self::get_settings() : $settings;
+		if ( isset( $settings['damaged'] ) ) {
+			return isset( $settings['scope_unknown'] ) || $settings['protect_all_sites'] || get_main_site_id( get_current_network_id() ) === (int) $site_id;
+		}
 		return $settings['enabled'] && ( get_main_site_id( get_current_network_id() ) === (int) $site_id || $settings['protect_all_sites'] );
 	}
 
@@ -306,8 +321,130 @@ final class MisticGate_Network {
 		if ( null === $stored ) {
 			return self::normalize_settings( array() ) + array( 'unavailable' => true );
 		}
+		if ( self::is_damaged( $stored ) ) {
+			$state = array( 'damaged' => true );
+			if ( ! self::has_readable_scope( $stored ) ) {
+				$state['scope_unknown'] = true;
+			}
+			return self::normalize_settings( $stored ) + $state;
+		}
 
 		return self::normalize_settings( $stored );
+	}
+
+	/**
+	 * Checks whether stored settings still show which sites the network gate protects.
+	 *
+	 * @param mixed $stored Stored network settings.
+	 *
+	 * @return bool Whether the protected scope can be read.
+	 */
+	private static function has_readable_scope( $stored ) {
+		return is_array( $stored ) && isset( $stored['protect_all_sites'] ) && is_bool( $stored['protect_all_sites'] );
+	}
+
+	/**
+	 * Checks whether stored network settings exist but no longer show a usable gate state or scope.
+	 *
+	 * @param mixed $stored Stored network settings.
+	 *
+	 * @return bool Whether the settings are damaged.
+	 */
+	private static function is_damaged( $stored ) {
+		return MisticGate::is_damaged_settings( $stored ) || ( is_array( $stored ) && true === $stored['enabled'] && ! self::has_readable_scope( $stored ) );
+	}
+
+	/**
+	 * Prepares a replacement URL for damaged network settings while the protected login pages stay closed.
+	 *
+	 * @return void
+	 */
+	public static function prepare_recovery() {
+		if ( ! is_multisite() ) {
+			return;
+		}
+
+		$stored = self::read_stored_settings( get_current_network_id() );
+		if ( is_array( $stored ) && isset( $stored['conflicting_rows'] ) ) {
+			self::merge_conflicting_rows( get_current_network_id() );
+			return;
+		}
+		if ( ! self::is_damaged( $stored ) ) {
+			return;
+		}
+
+		$expected = self::normalize_settings( $stored );
+		if ( MisticGate::is_valid_secret( $expected['pending_secret'] ) ) {
+			return;
+		}
+
+		try {
+			$pending_secret = MisticGate_Token::generate_secret();
+		} catch ( Exception $exception ) {
+			return;
+		}
+
+		$settings                      = $expected;
+		$settings['enabled']           = true;
+		$settings['protect_all_sites'] = self::has_readable_scope( $stored ) ? $expected['protect_all_sites'] : null;
+		$settings['secret']            = '';
+		$settings['pending_secret']    = $pending_secret;
+		$settings['updated_at']        = time();
+		self::save_settings( $settings, $expected );
+	}
+
+	/**
+	 * Replaces conflicting network settings rows with one row that waits for a new URL while login stays closed.
+	 *
+	 * @param int $network_id Network ID.
+	 *
+	 * @return void
+	 */
+	private static function merge_conflicting_rows( $network_id ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Every duplicate row must be read from the database itself.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id, meta_value FROM {$wpdb->sitemeta} WHERE site_id = %d AND meta_key = %s ORDER BY meta_id ASC", $network_id, self::OPTION_NAME ) );
+		if ( '' !== $wpdb->last_error || ! is_array( $rows ) ) {
+			return;
+		}
+		$groups = self::classify_rows( $rows );
+		if ( count( $groups['used'] ) < 2 ) {
+			return;
+		}
+
+		try {
+			$pending_secret = MisticGate_Token::generate_secret();
+		} catch ( Exception $exception ) {
+			return;
+		}
+
+		$scope    = self::agreed_scope( $groups['used'] );
+		$settings = array(
+			'enabled'           => true,
+			'protect_all_sites' => isset( $scope['protect_all_sites'] ) ? $scope['protect_all_sites'] : null,
+			'secret'            => '',
+			'pending_secret'    => $pending_secret,
+			'generation'        => 1,
+			'exempt_roles'      => array(),
+			'updated_at'        => time(),
+		);
+
+		$suppress = $wpdb->suppress_errors( true );
+		try {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The oldest row is replaced only if it is unchanged; network option caches are invalidated below.
+			$updated = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->sitemeta} SET meta_value = %s WHERE meta_id = %d AND site_id = %d AND meta_key = %s AND IF( %d = 1, meta_value IS NULL, CAST(meta_value AS BINARY) = CAST(%s AS BINARY) )", maybe_serialize( $settings ), (int) $rows[0]->meta_id, $network_id, self::OPTION_NAME, null === $rows[0]->meta_value ? 1 : 0, (string) $rows[0]->meta_value ) );
+			if ( 1 === (int) $updated ) {
+				foreach ( array_slice( $rows, 1 ) as $row ) {
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Only an unchanged conflicting row is removed; network option caches are invalidated below.
+					$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_id = %d AND site_id = %d AND meta_key = %s AND IF( %d = 1, meta_value IS NULL, CAST(meta_value AS BINARY) = CAST(%s AS BINARY) )", (int) $row->meta_id, $network_id, self::OPTION_NAME, null === $row->meta_value ? 1 : 0, (string) $row->meta_value ) );
+				}
+			}
+		} finally {
+			$wpdb->suppress_errors( $suppress );
+		}
+		wp_cache_delete( $network_id . ':' . self::OPTION_NAME, 'site-options' );
+		wp_cache_delete( $network_id . ':notoptions', 'site-options' );
 	}
 
 	/**
@@ -315,18 +452,82 @@ final class MisticGate_Network {
 	 *
 	 * @param int $network_id Network ID.
 	 *
-	 * @return mixed Stored value, false when the settings do not exist, or null when they could not be read.
+	 * @return mixed Stored value (the raw string when it does not unserialize to usable data, or closed settings marked 'conflicting_rows' when rows in use disagree), false when the settings do not exist, or null when they could not be read.
 	 */
 	private static function read_stored_settings( $network_id ) {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Authorization must use the committed value; a concurrent cache miss can restore an obsolete value to a shared object cache.
-		$stored = $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->sitemeta} WHERE site_id = %d AND meta_key = %s ORDER BY meta_id ASC LIMIT 1", $network_id, self::OPTION_NAME ) );
-		if ( null === $stored ) {
-			return '' === $wpdb->last_error ? false : null;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id, meta_value FROM {$wpdb->sitemeta} WHERE site_id = %d AND meta_key = %s ORDER BY meta_id ASC", $network_id, self::OPTION_NAME ) );
+		if ( '' !== $wpdb->last_error || ! is_array( $rows ) ) {
+			return null;
+		}
+		if ( array() === $rows ) {
+			return false;
+		}
+		if ( 1 === count( $rows ) ) {
+			return MisticGate::unserialize_stored( $rows[0]->meta_value );
 		}
 
-		return maybe_unserialize( $stored );
+		$groups = self::classify_rows( $rows );
+		if ( count( $groups['used'] ) > 1 ) {
+			return array(
+				'enabled'          => true,
+				'secret'           => '',
+				'conflicting_rows' => true,
+			) + self::agreed_scope( $groups['used'] );
+		}
+		$row = array() === $groups['used'] ? $rows[0] : $groups['used'][0];
+		return MisticGate::unserialize_stored( $row->meta_value );
+	}
+
+	/**
+	 * Sorts network settings rows into rows in use and removable setup rows or exact copies.
+	 *
+	 * @param object[] $rows Rows with meta_id and meta_value, oldest first.
+	 *
+	 * @return array Rows under 'used' and 'removable', oldest first.
+	 */
+	private static function classify_rows( $rows ) {
+		$used      = array();
+		$removable = array();
+		$seen      = array();
+		foreach ( $rows as $row ) {
+			$value    = MisticGate::unserialize_stored( $row->meta_value );
+			$settings = self::normalize_settings( $value );
+			$copy_key = null === $row->meta_value ? 'null' : 'value:' . $row->meta_value;
+			if ( isset( $seen[ $copy_key ] ) || ( ! self::is_damaged( $value ) && ! $settings['enabled'] && ! $settings['protect_all_sites'] && 1 === $settings['generation'] && '' === $settings['pending_secret'] && array() === $settings['exempt_roles'] ) ) {
+				$removable[] = $row;
+			} else {
+				$used[] = $row;
+			}
+			$seen[ $copy_key ] = true;
+		}
+
+		return array(
+			'used'      => $used,
+			'removable' => $removable,
+		);
+	}
+
+	/**
+	 * Returns the protected scope when every given row states the same readable scope.
+	 *
+	 * @param object[] $rows Rows with meta_value.
+	 *
+	 * @return array The shared 'protect_all_sites' value, or an empty array when the rows disagree or a scope cannot be read.
+	 */
+	private static function agreed_scope( $rows ) {
+		$scopes = array();
+		foreach ( $rows as $row ) {
+			$value = MisticGate::unserialize_stored( $row->meta_value );
+			if ( ! self::has_readable_scope( $value ) ) {
+				return array();
+			}
+			$scopes[ $value['protect_all_sites'] ? 'all' : 'main' ] = true;
+		}
+
+		return 1 === count( $scopes ) ? array( 'protect_all_sites' => isset( $scopes['all'] ) ) : array();
 	}
 
 	/**
@@ -345,27 +546,18 @@ final class MisticGate_Network {
 			return;
 		}
 
-		$used_ids   = array();
-		$unused_ids = array();
-		foreach ( $rows as $row ) {
-			$settings = self::normalize_settings( maybe_unserialize( $row->meta_value ) );
-			if ( ! $settings['enabled'] && ! $settings['protect_all_sites'] && 1 === $settings['generation'] && '' === $settings['pending_secret'] && array() === $settings['exempt_roles'] ) {
-				$unused_ids[] = (int) $row->meta_id;
-			} else {
-				$used_ids[] = (int) $row->meta_id;
-			}
-		}
-
-		if ( count( $used_ids ) > 1 ) {
+		$groups = self::classify_rows( $rows );
+		if ( count( $groups['used'] ) > 1 ) {
 			return;
 		}
-		if ( array() === $used_ids ) {
-			array_shift( $unused_ids );
+		$removable = $groups['removable'];
+		if ( array() === $groups['used'] ) {
+			array_shift( $removable );
 		}
 
-		foreach ( $unused_ids as $meta_id ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Only unused setup rows are removed; the network option cache is invalidated below.
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_id = %d AND site_id = %d AND meta_key = %s", $meta_id, $network_id, self::OPTION_NAME ) );
+		foreach ( $removable as $row ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Only unused setup rows and exact copies are removed; the network option cache is invalidated below.
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_id = %d AND site_id = %d AND meta_key = %s", (int) $row->meta_id, $network_id, self::OPTION_NAME ) );
 		}
 		wp_cache_delete( $network_id . ':' . self::OPTION_NAME, 'site-options' );
 	}
@@ -394,17 +586,23 @@ final class MisticGate_Network {
 			return false;
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The complete previous value and row/network identity must still match at write time; invalidate network option caches below.
-		$updated = $wpdb->query(
-			$wpdb->prepare(
-				"UPDATE {$wpdb->sitemeta} SET meta_value = %s WHERE meta_id = %d AND site_id = %d AND meta_key = %s AND CAST(meta_value AS BINARY) = CAST(%s AS BINARY)",
-				maybe_serialize( $settings ),
-				(int) $rows[0]->meta_id,
-				$network_id,
-				self::OPTION_NAME,
-				$rows[0]->meta_value
-			)
-		);
+		$suppress = $wpdb->suppress_errors( true );
+		try {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The complete previous value and row/network identity must still match at write time; invalidate network option caches below.
+			$updated = $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->sitemeta} SET meta_value = %s WHERE meta_id = %d AND site_id = %d AND meta_key = %s AND IF( %d = 1, meta_value IS NULL, CAST(meta_value AS BINARY) = CAST(%s AS BINARY) )",
+					maybe_serialize( $settings ),
+					(int) $rows[0]->meta_id,
+					$network_id,
+					self::OPTION_NAME,
+					null === $rows[0]->meta_value ? 1 : 0,
+					(string) $rows[0]->meta_value
+				)
+			);
+		} finally {
+			$wpdb->suppress_errors( $suppress );
+		}
 		wp_cache_delete( $cache_key, 'site-options' );
 		wp_cache_delete( $network_id . ':notoptions', 'site-options' );
 		return 1 === (int) $updated;
@@ -425,7 +623,7 @@ final class MisticGate_Network {
 		$scheme   = self::login_scheme();
 		$base_url = network_site_url( '/', $scheme );
 
-		if ( '' === self::main_site_permalink_structure() ) {
+		if ( MisticGate::uses_query_gate_url( self::main_site_permalink_structure() ) ) {
 			return add_query_arg( self::GATE_QUERY_KEY, $secret, $base_url );
 		}
 
@@ -721,8 +919,8 @@ final class MisticGate_Network {
 	 */
 	private static function gate_candidate_from_request() {
 		$request_uri = self::request_uri();
-		$path        = wp_parse_url( $request_uri, PHP_URL_PATH );
-		$base_path   = wp_parse_url( self::current_site_base_url(), PHP_URL_PATH );
+		$path        = MisticGate::normalize_path( wp_parse_url( $request_uri, PHP_URL_PATH ) );
+		$base_path   = MisticGate::normalize_path( wp_parse_url( self::current_site_base_url(), PHP_URL_PATH ) );
 		$query_value = self::query_value( self::GATE_QUERY_KEY );
 
 		if ( null !== $query_value ) {
@@ -878,7 +1076,7 @@ final class MisticGate_Network {
 			return '';
 		}
 
-		return sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+		return esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 	}
 
 	/**

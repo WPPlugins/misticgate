@@ -3,10 +3,10 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: MisticGate 1.0.0\n"
+"Project-Id-Version: MisticGate 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/misticgate\n"
-"POT-Creation-Date: 2026-11-02T01:13:29+00:00\n"
-"PO-Revision-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-01T23:28:48+00:00\n"
+"PO-Revision-Date: 2026-12-02 08:28+0900\n"
 "Last-Translator: MistiCuantum\n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -23,12 +23,12 @@ msgstr "MisticGate"
 #. Description of the plugin
 #: misticgate.php
 msgid ""
-"MisticGate puts a gate in front of your login page without changing its URL. "
-"Without the gate only you know, reaching the login page is very hard."
+"MisticGate adds a private gate to your login page without changing its URL. "
+"The login page is hard to reach without your gate URL."
 msgstr ""
-"MisticGate plaatst een poort voor je loginpagina zonder de URL ervan te "
-"wijzigen. Zonder de poort die alleen jij kent, is de loginpagina heel "
-"moeilijk te bereiken."
+"MisticGate plaatst een privépoort voor je loginpagina zonder de URL van die "
+"pagina te wijzigen. Zonder je poort-URL is de loginpagina moeilijk te "
+"bereiken."
 
 #. Author of the plugin
 #: misticgate.php
@@ -40,26 +40,34 @@ msgstr "MistiCuantum"
 msgid "https://mitum.me"
 msgstr "https://mitum.me"
 
-#: inc/misticgate-admin.php:290 inc/misticgate-admin.php:806
-#: inc/misticgate-admin.php:821 inc/misticgate-admin.php:970
-#: inc/misticgate-admin.php:1003
+#: inc/misticgate-admin.php:104
+msgid ""
+"The next MisticGate update will require PHP 8.3 or later. MisticGate 1.0.1 "
+"still supports PHP 7.4 or later."
+msgstr ""
+"Voor de volgende update van MisticGate is PHP 8.3 of hoger vereist. "
+"MisticGate 1.0.1 ondersteunt nog steeds PHP 7.4 of hoger."
+
+#: inc/misticgate-admin.php:291 inc/misticgate-admin.php:852
+#: inc/misticgate-admin.php:864 inc/misticgate-admin.php:1024
+#: inc/misticgate-admin.php:1057
 msgid "Copy URL"
 msgstr "URL kopiëren"
 
-#: inc/misticgate-admin.php:291
+#: inc/misticgate-admin.php:292
 msgid "Copied"
 msgstr "Gekopieerd"
 
-#: inc/misticgate-admin.php:292
-msgid "URL copied. Save it as a bookmark."
-msgstr "URL gekopieerd. Sla deze op als bladwijzer."
-
 #: inc/misticgate-admin.php:293
+msgid "URL copied. Save it as a bookmark."
+msgstr "URL gekopieerd. Sla de URL op als bladwijzer."
+
+#: inc/misticgate-admin.php:294
 msgid "Could not copy automatically. Copy the selected URL manually."
 msgstr ""
 "Automatisch kopiëren is mislukt. Kopieer de geselecteerde URL handmatig."
 
-#: inc/misticgate-admin.php:294
+#: inc/misticgate-admin.php:295
 msgid ""
 "The new gate URL is not active yet. It will not work until you switch to it. "
 "Leave this page?"
@@ -67,56 +75,65 @@ msgstr ""
 "De nieuwe poort-URL is nog niet actief. Deze werkt pas als je ernaar "
 "overschakelt. Deze pagina verlaten?"
 
-#: inc/misticgate-admin.php:330
+#: inc/misticgate-admin.php:331
 msgid "Close dialog"
 msgstr "Dialoogvenster sluiten"
 
-#: inc/misticgate-admin.php:332 inc/misticgate-gate.php:834
-#: inc/misticgate-gate.php:835
+#: inc/misticgate-admin.php:333 inc/misticgate-gate.php:947
+#: inc/misticgate-gate.php:948
 msgid "Your session has expired"
 msgstr "Je sessie is verlopen"
 
-#: inc/misticgate-admin.php:333 inc/misticgate-gate.php:834
+#: inc/misticgate-admin.php:334 inc/misticgate-gate.php:947
 msgid ""
-"Open the WordPress login page from your saved MisticGate gate URL and log in "
+"Use your MisticGate bookmark to open the WordPress login page and log in "
 "again."
 msgstr ""
-"Open de WordPress-loginpagina via je opgeslagen MisticGate-poort-URL en log "
-"opnieuw in."
+"Open de WordPress-loginpagina via je MisticGate-bladwijzer en log opnieuw "
+"in."
 
-#: inc/misticgate-admin.php:351 inc/misticgate-admin.php:368
-#: inc/misticgate-admin.php:624 inc/misticgate-admin.php:674
+#: inc/misticgate-admin.php:352 inc/misticgate-admin.php:369
+#: inc/misticgate-admin.php:666 inc/misticgate-admin.php:716
 msgid "Settings"
 msgstr "Instellingen"
 
-#: inc/misticgate-admin.php:405
+#: inc/misticgate-admin.php:406
 msgid "Save the gate URL as a bookmark, then enable MisticGate."
 msgstr "Sla de poort-URL op als bladwijzer en schakel daarna MisticGate in."
 
-#: inc/misticgate-admin.php:405 inc/misticgate-admin.php:443
+#: inc/misticgate-admin.php:406 inc/misticgate-admin.php:429
+#: inc/misticgate-admin.php:451
 msgid "Open settings"
 msgstr "Instellingen openen"
 
-#: inc/misticgate-admin.php:421
+#: inc/misticgate-admin.php:422
 msgid ""
 "Protection is paused by MISTICGATE_DISABLE. Saved settings have not changed."
 msgstr ""
 "De beveiliging is gepauzeerd door MISTICGATE_DISABLE. Opgeslagen "
 "instellingen zijn niet gewijzigd."
 
-#: inc/misticgate-admin.php:430
+#: inc/misticgate-admin.php:429
+msgid ""
+"The saved gate settings are damaged. This gate stays closed until you switch "
+"to a new gate URL."
+msgstr ""
+"De opgeslagen poortinstellingen zijn beschadigd. Deze poort blijft gesloten "
+"totdat je overschakelt naar een nieuwe poort-URL."
+
+#: inc/misticgate-admin.php:438
 msgid "Some sites in this network are not protected by MisticGate."
 msgstr "Sommige sites in dit netwerk worden niet beveiligd door MisticGate."
 
-#: inc/misticgate-admin.php:433
+#: inc/misticgate-admin.php:441
 msgid "Review protection"
 msgstr "Beveiliging controleren"
 
-#: inc/misticgate-admin.php:433
+#: inc/misticgate-admin.php:441
 msgid "Open network plugins"
 msgstr "Netwerkplugins openen"
 
-#: inc/misticgate-admin.php:435
+#: inc/misticgate-admin.php:443
 msgid ""
 "Activate MisticGate on the main site or for the network to open network "
 "settings."
@@ -124,134 +141,139 @@ msgstr ""
 "Activeer MisticGate op de hoofdsite of voor het netwerk om de "
 "netwerkinstellingen te openen."
 
-#: inc/misticgate-admin.php:441
+#: inc/misticgate-admin.php:449
 msgid "This site's login page is not protected by MisticGate."
 msgstr "De loginpagina van deze site wordt niet beveiligd door MisticGate."
 
-#: inc/misticgate-admin.php:457 inc/misticgate-admin.php:1779
+#: inc/misticgate-admin.php:493 inc/misticgate-admin.php:1885
 msgid "You are not allowed to manage MisticGate."
 msgstr "Je hebt geen toestemming om MisticGate te beheren."
 
-#: inc/misticgate-admin.php:485 inc/misticgate-admin.php:1684
-#: inc/misticgate-admin.php:1763
+#: inc/misticgate-admin.php:521 inc/misticgate-admin.php:1790
+#: inc/misticgate-admin.php:1869
 msgid "You are not allowed to manage MisticGate network settings."
 msgstr ""
 "Je hebt geen toestemming om de netwerkinstellingen van MisticGate te beheren."
 
-#: inc/misticgate-admin.php:502
+#: inc/misticgate-admin.php:538
 msgid "This site is no longer available in this network."
 msgstr "Deze site is niet meer beschikbaar in dit netwerk."
 
-#: inc/misticgate-admin.php:512 inc/misticgate-admin.php:1767
+#: inc/misticgate-admin.php:548 inc/misticgate-admin.php:1873
 msgid ""
 "This site is not ready. Finish creating or restoring it in WordPress before "
 "configuring MisticGate."
 msgstr ""
-"Deze site is niet klaar. Rond het aanmaken of herstellen af in WordPress "
-"voordat je MisticGate configureert."
+"Deze site is nog niet klaar. Rond het aanmaken of herstellen van de site in "
+"WordPress af voordat je MisticGate instelt."
 
-#: inc/misticgate-admin.php:574 inc/misticgate-admin.php:616
-#: inc/misticgate-admin.php:898
+#: inc/misticgate-admin.php:612 inc/misticgate-admin.php:658
+#: inc/misticgate-admin.php:947
 msgid "Network gate"
-msgstr "Netwerkbrede poort"
+msgstr "Netwerkpoort"
 
-#: inc/misticgate-admin.php:575
+#: inc/misticgate-admin.php:613
 msgid "Manage the network gate and site gates."
-msgstr "Beheer de netwerkbrede poort en de sitepoorten."
+msgstr "Beheer de netwerkpoort en de sitepoorten."
 
-#: inc/misticgate-admin.php:586
+#: inc/misticgate-admin.php:624
 msgid "Site gates"
 msgstr "Sitepoorten"
 
-#: inc/misticgate-admin.php:590
+#: inc/misticgate-admin.php:628
 msgid "Add a site gate only when a separate bookmark is needed."
 msgstr "Voeg alleen een sitepoort toe als een aparte bladwijzer nodig is."
 
-#: inc/misticgate-admin.php:592
+#: inc/misticgate-admin.php:630
 msgid ""
 "Enable a site gate for each site that is not protected by the network gate."
 msgstr ""
 "Schakel een sitepoort in voor elke site die niet wordt beveiligd door de "
-"netwerkbrede poort."
+"netwerkpoort."
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Site"
 msgstr "Site"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Protection"
 msgstr "Beveiliging"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Action"
 msgstr "Actie"
 
-#: inc/misticgate-admin.php:601
+#: inc/misticgate-admin.php:639
 msgid "No sites found."
 msgstr "Geen sites gevonden."
 
-#: inc/misticgate-admin.php:612
+#: inc/misticgate-admin.php:652
 msgid "Site not ready"
 msgstr "Site niet klaar"
 
-#: inc/misticgate-admin.php:614 inc/misticgate-admin.php:778
-#: inc/misticgate-admin.php:900
+#: inc/misticgate-admin.php:654 inc/misticgate-admin.php:821
+#: inc/misticgate-admin.php:949
 msgid "Protection paused"
 msgstr "Beveiliging gepauzeerd"
 
-#: inc/misticgate-admin.php:616 inc/misticgate-admin.php:897
-msgid "Network + site gate"
-msgstr "Netwerkbrede poort + sitepoort"
+#: inc/misticgate-admin.php:656 inc/misticgate-admin.php:823
+#: inc/misticgate-admin.php:951
+msgid "Settings damaged"
+msgstr "Instellingen beschadigd"
 
-#: inc/misticgate-admin.php:618 inc/misticgate-admin.php:897
-#: inc/misticgate-admin.php:911
+#: inc/misticgate-admin.php:658 inc/misticgate-admin.php:946
+msgid "Network and site gates"
+msgstr "Netwerkpoort en sitepoort"
+
+#: inc/misticgate-admin.php:660 inc/misticgate-admin.php:946
+#: inc/misticgate-admin.php:963
 msgid "Site gate"
 msgstr "Sitepoort"
 
-#: inc/misticgate-admin.php:618 inc/misticgate-admin.php:898
+#: inc/misticgate-admin.php:660 inc/misticgate-admin.php:947
 msgid "Not protected"
 msgstr "Niet beveiligd"
 
-#: inc/misticgate-admin.php:642
+#: inc/misticgate-admin.php:684
 msgid "Previous"
 msgstr "Vorige"
 
-#: inc/misticgate-admin.php:643
+#: inc/misticgate-admin.php:685
 msgid "Next"
 msgstr "Volgende"
 
-#: inc/misticgate-admin.php:654 inc/misticgate-admin.php:944
+#: inc/misticgate-admin.php:696 inc/misticgate-admin.php:998
 msgid ""
 "HTTPS is not enabled. Use HTTPS before enabling MisticGate on a public site."
 msgstr ""
 "HTTPS is niet ingeschakeld. Gebruik HTTPS voordat je MisticGate inschakelt "
 "op een openbare site."
 
-#: inc/misticgate-admin.php:675 inc/misticgate-admin.php:694
+#: inc/misticgate-admin.php:717 inc/misticgate-admin.php:736
 msgid "Readme"
 msgstr "Readme"
 
-#: inc/misticgate-admin.php:702
+#: inc/misticgate-admin.php:744
 msgid "Keep the standard login URL"
-msgstr "Behoud de standaard login-URL"
+msgstr "Behoud de standaard-URL voor het inloggen"
 
-#: inc/misticgate-admin.php:703
+#: inc/misticgate-admin.php:745
 msgid ""
 "MisticGate protects the standard WordPress login URL without changing it. Do "
 "not combine it with plugins or server rules that change or hide the login "
 "URL. MisticGate cannot protect a changed login URL, and the combination can "
 "lock you out."
 msgstr ""
-"MisticGate beveiligt de standaard login-URL van WordPress zonder deze te "
-"wijzigen. Combineer het niet met plugins of serverregels die de login-URL "
-"wijzigen of verbergen. MisticGate kan een gewijzigde login-URL niet "
-"beveiligen, en de combinatie kan je buitensluiten."
+"MisticGate beveiligt de standaard-URL voor het inloggen bij WordPress zonder "
+"die te wijzigen. Combineer MisticGate niet met plugins of serverregels die "
+"de login-URL wijzigen of verbergen. MisticGate kan een gewijzigde login-URL "
+"niet beveiligen en door die combinatie kun je jezelf buitensluiten."
 
-#: inc/misticgate-admin.php:705
+#: inc/misticgate-admin.php:747
 msgid "If you cannot log in"
 msgstr "Als je niet kunt inloggen"
 
-#: inc/misticgate-admin.php:706
+#: inc/misticgate-admin.php:748
 msgid ""
 "If you lost the gate URL, your bookmark stopped working after a domain or "
 "path change, or MisticGate cannot read its settings from the database, the "
@@ -262,16 +284,16 @@ msgstr ""
 "database kan lezen: de herstelstappen zijn hetzelfde."
 
 #. translators: %s: PHP code to add to wp-config.php.
-#: inc/misticgate-admin.php:712
+#: inc/misticgate-admin.php:754
 #, php-format
 msgid "Add %s to wp-config.php."
 msgstr "Voeg %s toe aan wp-config.php."
 
-#: inc/misticgate-admin.php:717
+#: inc/misticgate-admin.php:759
 msgid "Log in from the standard login page."
-msgstr "Log in via de standaard loginpagina."
+msgstr "Log in via de gebruikelijke loginpagina."
 
-#: inc/misticgate-admin.php:718
+#: inc/misticgate-admin.php:760
 msgid ""
 "Open the MisticGate settings, copy the gate URL or change it, and save it as "
 "a bookmark."
@@ -279,12 +301,12 @@ msgstr ""
 "Open de MisticGate-instellingen, kopieer of wijzig de poort-URL en sla deze "
 "op als bladwijzer."
 
-#: inc/misticgate-admin.php:719
+#: inc/misticgate-admin.php:761
 msgid "Remove the line from wp-config.php to turn protection back on."
 msgstr ""
 "Verwijder de regel uit wp-config.php om de beveiliging weer in te schakelen."
 
-#: inc/misticgate-admin.php:721
+#: inc/misticgate-admin.php:763
 msgid ""
 "You cannot open this page while you are locked out. Write these steps down "
 "somewhere you can find them."
@@ -292,51 +314,51 @@ msgstr ""
 "Zolang je buitengesloten bent, kun je deze pagina niet openen. Noteer deze "
 "stappen op een plek waar je ze terugvindt."
 
-#: inc/misticgate-admin.php:723
+#: inc/misticgate-admin.php:765
 msgid "When your session expires"
 msgstr "Als je sessie verloopt"
 
-#: inc/misticgate-admin.php:724
+#: inc/misticgate-admin.php:766
 msgid ""
 "Keep the page open so you do not lose unsaved work. Open your gate bookmark "
 "in a new tab, log in there, then return to the original tab."
 msgstr ""
-"Laat de pagina open zodat je geen niet-opgeslagen werk verliest. Open je "
-"poortbladwijzer in een nieuw tabblad, log daar in en ga daarna terug naar "
-"het oorspronkelijke tabblad."
+"Laat de pagina open zodat je niet kwijtraakt wat je nog niet hebt "
+"opgeslagen. Open de bladwijzer voor je poort in een nieuw tabblad, log daar "
+"in en ga dan terug naar het oorspronkelijke tabblad."
 
-#: inc/misticgate-admin.php:726
+#: inc/misticgate-admin.php:768
 msgid "Changing the gate URL"
 msgstr "De poort-URL wijzigen"
 
-#: inc/misticgate-admin.php:727
+#: inc/misticgate-admin.php:769
 msgid ""
-"Save the new URL as a bookmark before you switch. The current URL keeps "
-"working until you switch, and stops working after that."
+"Bookmark the new URL before you switch. The current URL will stop working as "
+"soon as you switch."
 msgstr ""
-"Sla de nieuwe URL op als bladwijzer voordat je overschakelt. De huidige URL "
-"werkt totdat je overschakelt en daarna niet meer."
+"Sla de nieuwe URL op als bladwijzer voordat je overschakelt. Zodra je "
+"overschakelt, werkt de huidige URL niet meer."
 
-#: inc/misticgate-admin.php:729
+#: inc/misticgate-admin.php:771
 msgid "Keep the gate URL private"
 msgstr "Houd de poort-URL geheim"
 
-#: inc/misticgate-admin.php:730
+#: inc/misticgate-admin.php:772
 msgid ""
 "Anyone with the gate URL can reach the login page. Do not share it, post it, "
 "or show it in screenshots. It can also appear in browser history and in "
 "server, CDN, or firewall access logs."
 msgstr ""
-"Iedereen die de poort-URL kent, kan de loginpagina bereiken. Deel de URL "
-"niet, publiceer hem niet en toon hem niet in schermafbeeldingen. Hij kan ook "
-"voorkomen in de browsergeschiedenis en in toegangslogs van servers, CDN’s of "
-"firewalls."
+"Iedereen die de poort-URL kent, kan de loginpagina bereiken. Deel of "
+"publiceer de URL niet en laat deze ook niet zien in schermafbeeldingen. De "
+"URL kan ook in de browsergeschiedenis en in de toegangslogs van servers, "
+"CDN’s of firewalls staan."
 
-#: inc/misticgate-admin.php:732
+#: inc/misticgate-admin.php:774
 msgid "Deactivating and deleting"
 msgstr "Deactiveren en verwijderen"
 
-#: inc/misticgate-admin.php:733
+#: inc/misticgate-admin.php:775
 msgid ""
 "Deactivating MisticGate keeps its settings. Deleting it removes all of its "
 "settings, including the gate URL. If you install it again, set up the gate "
@@ -346,134 +368,134 @@ msgstr ""
 "verwijderen worden alle instellingen gewist, ook de poort-URL. Als je het "
 "opnieuw installeert, stel de poort dan opnieuw in met een nieuwe URL."
 
-#: inc/misticgate-admin.php:735
+#: inc/misticgate-admin.php:777
 msgid "Recommended setup"
 msgstr "Aanbevolen configuratie"
 
-#: inc/misticgate-admin.php:736
+#: inc/misticgate-admin.php:778
 msgid "MisticGate is the first layer, not the only one. Combine it with:"
 msgstr ""
 "MisticGate is de eerste beveiligingslaag, niet de enige. Combineer het met:"
 
-#: inc/misticgate-admin.php:738
+#: inc/misticgate-admin.php:780
 msgid ""
 "Two-factor authentication (2FA) from a security or 2FA plugin, especially "
 "for administrators."
 msgstr ""
-"Tweestapsverificatie (2FA) van een beveiligings- of 2FA-plugin, vooral voor "
-"beheerders."
+"Tweefactor-authenticatie (2FA) via een beveiligings- of 2FA-plugin, vooral "
+"voor beheerders."
 
-#: inc/misticgate-admin.php:739
+#: inc/misticgate-admin.php:781
 msgid ""
 "A login challenge, such as a math question or CAPTCHA, from a security "
 "plugin."
 msgstr ""
-"Een controle bij het inloggen, zoals een rekensom of CAPTCHA, van een "
+"Een extra controle bij het inloggen, zoals een rekensom of CAPTCHA, via een "
 "beveiligingsplugin."
 
-#: inc/misticgate-admin.php:740
+#: inc/misticgate-admin.php:782
 msgid "HTTPS and strong, unique passwords."
 msgstr "HTTPS en sterke, unieke wachtwoorden."
 
-#: inc/misticgate-admin.php:741
+#: inc/misticgate-admin.php:783
 msgid "Updates for WordPress, themes, and plugins."
 msgstr "Updates voor WordPress, thema’s en plugins."
 
-#: inc/misticgate-admin.php:745
+#: inc/misticgate-admin.php:787
 msgid "Multisite"
 msgstr "Multisite"
 
-#: inc/misticgate-admin.php:747
+#: inc/misticgate-admin.php:789
 msgid ""
 "The network setting for logged-in users applies to every site that the "
 "network gate protects. It lists only the roles registered on the main site."
 msgstr ""
 "De netwerkinstelling voor ingelogde gebruikers geldt voor elke site die de "
-"netwerkbrede poort beveiligt. Alleen de rollen die op de hoofdsite zijn "
+"netwerkpoort beveiligt. Alleen de rollen die op de hoofdsite zijn "
 "geregistreerd, worden getoond."
 
-#: inc/misticgate-admin.php:748
+#: inc/misticgate-admin.php:790
 msgid ""
 "A site with a mapped domain may need its own site gate, because gate cookies "
 "do not reach other domains."
 msgstr ""
 "Een site met een gekoppeld domein heeft mogelijk een eigen sitepoort nodig, "
-"omdat poortcookies andere domeinen niet bereiken."
+"omdat poortcookies niet naar andere domeinen worden meegestuurd."
 
-#: inc/misticgate-admin.php:774
+#: inc/misticgate-admin.php:817
 msgid "Protecting all login pages"
 msgstr "Beveiligt alle loginpagina’s"
 
-#: inc/misticgate-admin.php:774
-msgid "Protecting main login page"
-msgstr "Beveiligt de hoofdloginpagina"
+#: inc/misticgate-admin.php:817
+msgid "Protecting the main site's login page"
+msgstr "Beveiligt de loginpagina van de hoofdsite"
 
-#: inc/misticgate-admin.php:775
+#: inc/misticgate-admin.php:818
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
-#: inc/misticgate-admin.php:780
+#: inc/misticgate-admin.php:826
 msgid "Network activation required"
 msgstr "Netwerkactivatie vereist"
 
-#: inc/misticgate-admin.php:790
+#: inc/misticgate-admin.php:836
 msgid "Network gate URL"
-msgstr "URL van de netwerkbrede poort"
+msgstr "URL van de netwerkpoort"
 
-#: inc/misticgate-admin.php:791
+#: inc/misticgate-admin.php:837
 msgid "This URL opens the WordPress login page."
 msgstr "Deze URL opent de WordPress-loginpagina."
 
-#: inc/misticgate-admin.php:799 inc/misticgate-admin.php:1692
+#: inc/misticgate-admin.php:845 inc/misticgate-admin.php:1798
 msgid ""
 "Activate MisticGate for the network to protect login pages on all sites."
 msgstr ""
 "Activeer MisticGate voor het netwerk om de loginpagina’s van alle sites te "
 "beveiligen."
 
-#: inc/misticgate-admin.php:803
+#: inc/misticgate-admin.php:849 inc/misticgate-admin.php:1123
 msgid "Could not create a secure gate URL. Reload the page and try again."
 msgstr ""
-"Kan geen veilige poort-URL aanmaken. Herlaad de pagina en probeer het "
-"opnieuw."
+"Het aanmaken van een veilige poort-URL is mislukt. Laad de pagina opnieuw en "
+"probeer het nog eens."
 
-#: inc/misticgate-admin.php:805 inc/misticgate-admin.php:969
+#: inc/misticgate-admin.php:851 inc/misticgate-admin.php:1023
 msgid "Copy this URL and save it as a bookmark."
-msgstr "Kopieer deze URL en sla deze op als bladwijzer."
+msgstr "Kopieer deze URL en sla die op als bladwijzer."
 
-#: inc/misticgate-admin.php:816
+#: inc/misticgate-admin.php:859
 msgid "Protect login pages on all sites"
-msgstr "Inlogpagina’s van alle sites beveiligen"
+msgstr "Loginpagina’s van alle sites beveiligen"
 
-#: inc/misticgate-admin.php:817 inc/misticgate-admin.php:976
+#: inc/misticgate-admin.php:860 inc/misticgate-admin.php:1030
 msgid "I saved this URL as a bookmark"
 msgstr "Ik heb deze URL als bladwijzer opgeslagen"
 
-#: inc/misticgate-admin.php:818
+#: inc/misticgate-admin.php:861
 msgid "Enable network gate"
-msgstr "Netwerkbrede poort inschakelen"
+msgstr "Netwerkpoort inschakelen"
 
-#: inc/misticgate-admin.php:825 inc/misticgate-admin.php:1007
+#: inc/misticgate-admin.php:868 inc/misticgate-admin.php:1061
 msgid "Change URL"
 msgstr "URL wijzigen"
 
-#: inc/misticgate-admin.php:832
+#: inc/misticgate-admin.php:875
 msgid ""
-"Disable the network gate? Login-page protection from this gate will end. "
+"Disable the network gate? It will stop protecting the login pages it covers. "
 "Site gates will not change."
 msgstr ""
-"De netwerkbrede poort uitschakelen? De beveiliging van de loginpagina door "
-"deze poort stopt. Sitepoorten worden niet gewijzigd."
+"De netwerkpoort uitschakelen? De loginpagina’s die deze poort beveiligt, "
+"verliezen dan die bescherming. De sitepoorten blijven ongewijzigd."
 
-#: inc/misticgate-admin.php:832
+#: inc/misticgate-admin.php:875
 msgid "Disable network gate"
-msgstr "Netwerkbrede poort uitschakelen"
+msgstr "Netwerkpoort uitschakelen"
 
-#: inc/misticgate-admin.php:843
+#: inc/misticgate-admin.php:890
 msgid "New network gate URL"
-msgstr "Nieuwe URL van de netwerkbrede poort"
+msgstr "Nieuwe URL van de netwerkpoort"
 
-#: inc/misticgate-admin.php:844 inc/misticgate-admin.php:1023
+#: inc/misticgate-admin.php:891 inc/misticgate-admin.php:1077
 msgid ""
 "Save the new URL as a bookmark. The current URL will keep working until you "
 "switch."
@@ -481,73 +503,76 @@ msgstr ""
 "Sla de nieuwe URL op als bladwijzer. De huidige URL blijft werken totdat je "
 "overschakelt."
 
-#: inc/misticgate-admin.php:845 inc/misticgate-admin.php:1024
+#: inc/misticgate-admin.php:892 inc/misticgate-admin.php:1078
+#: inc/misticgate-admin.php:1126
 msgid "Copy new URL"
 msgstr "Nieuwe URL kopiëren"
 
-#: inc/misticgate-admin.php:854 inc/misticgate-admin.php:1031
+#: inc/misticgate-admin.php:901 inc/misticgate-admin.php:1085
+#: inc/misticgate-admin.php:1139
 msgid "I saved the new URL as a bookmark"
 msgstr "Ik heb de nieuwe URL als bladwijzer opgeslagen"
 
-#: inc/misticgate-admin.php:855 inc/misticgate-admin.php:1032
+#: inc/misticgate-admin.php:902 inc/misticgate-admin.php:1086
+#: inc/misticgate-admin.php:1140
 msgid "Switch to new URL"
-msgstr "Overschakelen naar nieuwe URL"
+msgstr "Overschakelen naar de nieuwe URL"
 
-#: inc/misticgate-admin.php:865 inc/misticgate-admin.php:1040
+#: inc/misticgate-admin.php:912 inc/misticgate-admin.php:1094
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: inc/misticgate-admin.php:906
+#: inc/misticgate-admin.php:958
 msgid "Back to site list"
 msgstr "Terug naar de sitelijst"
 
-#: inc/misticgate-admin.php:915
+#: inc/misticgate-admin.php:967
 msgid "This URL opens this site's login page."
 msgstr "Deze URL opent de loginpagina van deze site."
 
-#: inc/misticgate-admin.php:928
+#: inc/misticgate-admin.php:980
 msgid ""
 "MisticGate is not active on this site. Activate it to apply these settings."
 msgstr ""
 "MisticGate is niet actief op deze site. Activeer het om deze instellingen "
 "toe te passen."
 
-#: inc/misticgate-admin.php:931
+#: inc/misticgate-admin.php:983
 msgid ""
 "This site's login page is protected by the network gate. Add a site gate "
 "only if you need a separate bookmark for this site."
 msgstr ""
-"De loginpagina van deze site wordt beveiligd door de netwerkbrede poort. "
-"Voeg alleen een sitepoort toe als je een aparte bladwijzer voor deze site "
-"nodig hebt."
+"De loginpagina van deze site wordt beveiligd door de netwerkpoort. Voeg "
+"alleen een sitepoort toe als je een aparte bladwijzer voor deze site nodig "
+"hebt."
 
-#: inc/misticgate-admin.php:935
+#: inc/misticgate-admin.php:989
 msgid "Could not create a secure gate URL"
-msgstr "Kan geen veilige poort-URL aanmaken"
+msgstr "Het aanmaken van een veilige poort-URL is mislukt"
 
-#: inc/misticgate-admin.php:935
+#: inc/misticgate-admin.php:989
 msgid "The site gate is still disabled. Reload the page and try again."
 msgstr ""
-"De sitepoort is nog steeds uitgeschakeld. Herlaad de pagina en probeer het "
-"opnieuw."
+"De sitepoort is nog steeds uitgeschakeld. Laad de pagina opnieuw en probeer "
+"het nog eens."
 
-#: inc/misticgate-admin.php:968
+#: inc/misticgate-admin.php:1022
 msgid "Set up site gate"
 msgstr "Sitepoort instellen"
 
-#: inc/misticgate-admin.php:977
+#: inc/misticgate-admin.php:1031
 msgid "Enable site gate"
 msgstr "Sitepoort inschakelen"
 
-#: inc/misticgate-admin.php:1001
+#: inc/misticgate-admin.php:1055
 msgid "Site gate URL"
 msgstr "URL van de sitepoort"
 
-#: inc/misticgate-admin.php:1002
+#: inc/misticgate-admin.php:1056
 msgid "Use this bookmark to open this site's login page."
 msgstr "Gebruik deze bladwijzer om de loginpagina van deze site te openen."
 
-#: inc/misticgate-admin.php:1012
+#: inc/misticgate-admin.php:1066
 msgid ""
 "Disable this site gate? This bookmark will stop working. Network protection "
 "will not change."
@@ -555,151 +580,166 @@ msgstr ""
 "Deze sitepoort uitschakelen? Deze bladwijzer werkt dan niet meer. De "
 "netwerkbeveiliging wordt niet gewijzigd."
 
-#: inc/misticgate-admin.php:1012
+#: inc/misticgate-admin.php:1066
 msgid "Disable site gate"
 msgstr "Sitepoort uitschakelen"
 
-#: inc/misticgate-admin.php:1022
+#: inc/misticgate-admin.php:1076
 msgid "New site gate URL"
 msgstr "Nieuwe URL van de sitepoort"
 
-#: inc/misticgate-admin.php:1066
+#: inc/misticgate-admin.php:1121
+msgid "The saved gate settings are damaged"
+msgstr "De opgeslagen poortinstellingen zijn beschadigd"
+
+#: inc/misticgate-admin.php:1125
+msgid ""
+"This gate stays closed to protect the login page. Save the new URL as a "
+"bookmark, then switch to it."
+msgstr ""
+"Deze poort blijft gesloten om de loginpagina te beveiligen. Sla de nieuwe "
+"URL op als bladwijzer en schakel er daarna naar over."
+
+#: inc/misticgate-admin.php:1166
 msgid "Logged-in users"
 msgstr "Ingelogde gebruikers"
 
-#: inc/misticgate-admin.php:1067
+#: inc/misticgate-admin.php:1167
 msgid ""
-"Logged-in administrators can open the login page without the gate. Other "
-"logged-in users must pass the gate unless you allow their role."
+"Logged-in administrators can open the login page without going through the "
+"gate. Other logged-in users can skip the gate only if you select their role."
 msgstr ""
-"Ingelogde beheerders kunnen de loginpagina openen zonder de poort. Andere "
-"ingelogde gebruikers moeten de poort passeren, tenzij je hun rol toestaat."
+"Ingelogde beheerders kunnen de loginpagina openen zonder door de poort te "
+"gaan. Andere ingelogde gebruikers kunnen de poort alleen overslaan als je "
+"hun rol selecteert."
 
-#: inc/misticgate-admin.php:1069
+#: inc/misticgate-admin.php:1169
 msgid "The network gate setting for logged-in users applies to this site."
 msgstr ""
-"Voor deze site geldt de instelling van de netwerkbrede poort voor ingelogde "
+"Voor deze site geldt de instelling van de netwerkpoort voor ingelogde "
 "gebruikers."
 
-#: inc/misticgate-admin.php:1072
+#: inc/misticgate-admin.php:1172
 msgid "This setting applies to every site that the network gate protects."
-msgstr ""
-"Deze instelling geldt voor elke site die de netwerkbrede poort beveiligt."
+msgstr "Deze instelling geldt voor elke site die de netwerkpoort beveiligt."
 
-#: inc/misticgate-admin.php:1075
+#: inc/misticgate-admin.php:1175
 msgid "No other roles are available."
 msgstr "Er zijn geen andere rollen beschikbaar."
 
-#: inc/misticgate-admin.php:1088
-msgid "Roles allowed without the gate"
-msgstr "Rollen die zonder de poort zijn toegestaan"
+#: inc/misticgate-admin.php:1188
+msgid "Roles that can skip the gate"
+msgstr "Rollen die de poort kunnen overslaan"
 
-#: inc/misticgate-admin.php:1093
+#: inc/misticgate-admin.php:1193
 msgid "Save"
 msgstr "Opslaan"
 
-#: inc/misticgate-admin.php:1097
-msgid "When a session expires, every user must pass the gate again."
+#: inc/misticgate-admin.php:1197
+msgid ""
+"When your session expires, you must use the gate again, regardless of your "
+"role."
 msgstr ""
-"Als een sessie verloopt, moet elke gebruiker de poort opnieuw passeren."
+"Als je sessie verloopt, moet je opnieuw door de poort gaan, ongeacht je rol."
 
-#: inc/misticgate-admin.php:1130
+#: inc/misticgate-admin.php:1230
 msgid "Gate URL"
 msgstr "Poort-URL"
 
-#: inc/misticgate-admin.php:1225
+#: inc/misticgate-admin.php:1325
 msgid "Site gate enabled."
 msgstr "Sitepoort ingeschakeld."
 
-#: inc/misticgate-admin.php:1226
+#: inc/misticgate-admin.php:1326
 msgid "Site gate disabled. Network protection was not changed."
 msgstr "Sitepoort uitgeschakeld. De netwerkbeveiliging is niet gewijzigd."
 
-#: inc/misticgate-admin.php:1227
+#: inc/misticgate-admin.php:1327
 msgid "New URL created. The current URL still works until you switch."
 msgstr ""
-"Nieuwe URL aangemaakt. De huidige URL werkt nog totdat je overschakelt."
+"Nieuwe URL aangemaakt. De huidige URL blijft werken totdat je overschakelt."
 
-#: inc/misticgate-admin.php:1228
+#: inc/misticgate-admin.php:1328
 msgid "New URL enabled. The previous URL no longer works."
-msgstr "Nieuwe URL ingeschakeld. De vorige URL werkt niet meer."
+msgstr "Nieuwe URL geactiveerd. De vorige URL werkt niet meer."
 
-#: inc/misticgate-admin.php:1229 inc/misticgate-admin.php:1258
-msgid "URL change cancelled."
+#: inc/misticgate-admin.php:1329 inc/misticgate-admin.php:1358
+msgid "URL change canceled."
 msgstr "URL-wijziging geannuleerd."
 
-#: inc/misticgate-admin.php:1230 inc/misticgate-admin.php:1259
-msgid "Setting for logged-in users saved."
-msgstr "Instelling voor ingelogde gebruikers opgeslagen."
+#: inc/misticgate-admin.php:1330 inc/misticgate-admin.php:1359
+msgid "Settings for logged-in users saved."
+msgstr "Instellingen voor ingelogde gebruikers opgeslagen."
 
-#: inc/misticgate-admin.php:1231 inc/misticgate-admin.php:1260
+#: inc/misticgate-admin.php:1331 inc/misticgate-admin.php:1360
 msgid "Confirm that you saved the URL as a bookmark."
 msgstr "Bevestig dat je de URL als bladwijzer hebt opgeslagen."
 
-#: inc/misticgate-admin.php:1232 inc/misticgate-admin.php:1261
+#: inc/misticgate-admin.php:1332 inc/misticgate-admin.php:1361
 msgid "Could not complete the action. Reload the page and try again."
-msgstr "Kan de actie niet voltooien. Herlaad de pagina en probeer het opnieuw."
+msgstr "De actie is mislukt. Laad de pagina opnieuw en probeer het nog eens."
 
-#: inc/misticgate-admin.php:1233 inc/misticgate-admin.php:1262
+#: inc/misticgate-admin.php:1333 inc/misticgate-admin.php:1362
 msgid "Could not create a secure URL. No settings were changed."
-msgstr "Kan geen veilige URL aanmaken. Er zijn geen instellingen gewijzigd."
+msgstr ""
+"Het aanmaken van een veilige URL is mislukt. Er zijn geen instellingen "
+"gewijzigd."
 
-#: inc/misticgate-admin.php:1234
+#: inc/misticgate-admin.php:1334
 msgid ""
 "Could not save the settings. Another change may have been made. Reload the "
 "page and try again."
 msgstr ""
-"Kan de instellingen niet opslaan. Mogelijk is er een andere wijziging "
-"aangebracht. Herlaad de pagina en probeer het opnieuw."
+"Het opslaan van de instellingen is mislukt. Mogelijk zijn ze intussen "
+"gewijzigd. Laad de pagina opnieuw en probeer het nog eens."
 
-#: inc/misticgate-admin.php:1254
+#: inc/misticgate-admin.php:1354
 msgid "Network gate enabled."
-msgstr "Netwerkbrede poort ingeschakeld."
+msgstr "Netwerkpoort ingeschakeld."
 
-#: inc/misticgate-admin.php:1255
+#: inc/misticgate-admin.php:1355
 msgid "Network gate disabled. Site gates were not changed."
-msgstr "Netwerkbrede poort uitgeschakeld. Sitepoorten zijn niet gewijzigd."
+msgstr "Netwerkpoort uitgeschakeld. Sitepoorten zijn niet gewijzigd."
 
-#: inc/misticgate-admin.php:1256
+#: inc/misticgate-admin.php:1356
 msgid ""
 "New network gate URL created. The current URL still works until you switch."
 msgstr ""
-"Nieuwe URL van de netwerkbrede poort aangemaakt. De huidige URL werkt nog "
+"Nieuwe URL voor de netwerkpoort aangemaakt. De huidige URL blijft werken "
 "totdat je overschakelt."
 
-#: inc/misticgate-admin.php:1257
+#: inc/misticgate-admin.php:1357
 msgid "New network gate URL enabled. The previous URL no longer works."
 msgstr ""
-"Nieuwe URL van de netwerkbrede poort ingeschakeld. De vorige URL werkt niet "
-"meer."
+"Nieuwe URL voor de netwerkpoort geactiveerd. De vorige URL werkt niet meer."
 
-#: inc/misticgate-admin.php:1263
+#: inc/misticgate-admin.php:1363
 msgid ""
 "Could not save the network gate settings. Another change may have been made. "
 "Reload the page and try again."
 msgstr ""
-"Kan de instellingen van de netwerkbrede poort niet opslaan. Mogelijk is er "
-"een andere wijziging aangebracht. Herlaad de pagina en probeer het opnieuw."
+"Het opslaan van de instellingen van de netwerkpoort is mislukt. Mogelijk "
+"zijn ze intussen gewijzigd. Laad de pagina opnieuw en probeer het nog eens."
 
-#: inc/misticgate-admin.php:1676 inc/misticgate-admin.php:1744
+#: inc/misticgate-admin.php:1782 inc/misticgate-admin.php:1850
 msgid "A POST request is required."
 msgstr "Een POST-verzoek is vereist."
 
-#: inc/misticgate-admin.php:1872
+#: inc/misticgate-admin.php:1981
 msgid ""
 "The settings changed. Return to MisticGate settings and reload the page."
 msgstr ""
 "De instellingen zijn gewijzigd. Ga terug naar de MisticGate-instellingen en "
-"herlaad de pagina."
+"laad de pagina opnieuw."
 
-#: inc/misticgate-gate.php:576 inc/misticgate-network.php:602
+#: inc/misticgate-gate.php:672 inc/misticgate-network.php:805
 msgid "Taking you to the login page"
 msgstr "Je wordt omgeleid naar de loginpagina"
 
-#: inc/misticgate-gate.php:583 inc/misticgate-network.php:609
+#: inc/misticgate-gate.php:677 inc/misticgate-network.php:810
 msgid "Taking you to the login page."
 msgstr "Je wordt omgeleid naar de loginpagina."
 
-#: inc/misticgate-gate.php:585 inc/misticgate-network.php:611
+#: inc/misticgate-gate.php:679 inc/misticgate-network.php:812
 msgid "Continue to the login page"
 msgstr "Doorgaan naar de loginpagina"

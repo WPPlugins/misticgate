@@ -3,10 +3,10 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: MisticGate 1.0.0\n"
+"Project-Id-Version: MisticGate 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/misticgate\n"
-"POT-Creation-Date: 2026-11-02T01:13:29+00:00\n"
-"PO-Revision-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-01T23:28:48+00:00\n"
+"PO-Revision-Date: 2026-12-02 08:28+0900\n"
 "Last-Translator: MistiCuantum\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -23,12 +23,12 @@ msgstr "MisticGate"
 #. Description of the plugin
 #: misticgate.php
 msgid ""
-"MisticGate puts a gate in front of your login page without changing its URL. "
-"Without the gate only you know, reaching the login page is very hard."
+"MisticGate adds a private gate to your login page without changing its URL. "
+"The login page is hard to reach without your gate URL."
 msgstr ""
-"MisticGate mette un varco davanti alla tua pagina di accesso senza cambiarne "
-"l’URL. Senza il varco che conosci solo tu, raggiungere la pagina di accesso "
-"è molto difficile."
+"MisticGate aggiunge un varco privato alla tua pagina di accesso senza "
+"cambiarne l’URL. Senza l’URL del varco è difficile raggiungere la pagina "
+"di accesso."
 
 #. Author of the plugin
 #: misticgate.php
@@ -40,109 +40,127 @@ msgstr "MistiCuantum"
 msgid "https://mitum.me"
 msgstr "https://mitum.me"
 
-#: inc/misticgate-admin.php:290 inc/misticgate-admin.php:806
-#: inc/misticgate-admin.php:821 inc/misticgate-admin.php:970
-#: inc/misticgate-admin.php:1003
-msgid "Copy URL"
-msgstr "Copia URL"
+#: inc/misticgate-admin.php:104
+msgid ""
+"The next MisticGate update will require PHP 8.3 or later. MisticGate 1.0.1 "
+"still supports PHP 7.4 or later."
+msgstr ""
+"Il prossimo aggiornamento di MisticGate richiederà PHP 8.3 o versioni "
+"successive. MisticGate 1.0.1 continua a supportare PHP 7.4 o versioni "
+"successive."
 
-#: inc/misticgate-admin.php:291
+#: inc/misticgate-admin.php:291 inc/misticgate-admin.php:852
+#: inc/misticgate-admin.php:864 inc/misticgate-admin.php:1024
+#: inc/misticgate-admin.php:1057
+msgid "Copy URL"
+msgstr "Copia l’URL"
+
+#: inc/misticgate-admin.php:292
 msgid "Copied"
 msgstr "Copiato"
 
-#: inc/misticgate-admin.php:292
+#: inc/misticgate-admin.php:293
 msgid "URL copied. Save it as a bookmark."
 msgstr "URL copiato. Salvalo tra i segnalibri."
 
-#: inc/misticgate-admin.php:293
+#: inc/misticgate-admin.php:294
 msgid "Could not copy automatically. Copy the selected URL manually."
 msgstr ""
 "Impossibile copiare automaticamente. Copia manualmente l’URL selezionato."
 
-#: inc/misticgate-admin.php:294
+#: inc/misticgate-admin.php:295
 msgid ""
 "The new gate URL is not active yet. It will not work until you switch to it. "
 "Leave this page?"
 msgstr ""
-"Il nuovo URL del varco non è ancora attivo. Non funzionerà finché non "
-"passerai a esso. Vuoi lasciare questa pagina?"
+"Il nuovo URL del varco non è ancora attivo. Potrai usarlo solo dopo aver "
+"confermato il passaggio. Vuoi lasciare questa pagina?"
 
-#: inc/misticgate-admin.php:330
+#: inc/misticgate-admin.php:331
 msgid "Close dialog"
 msgstr "Chiudi la finestra di dialogo"
 
-#: inc/misticgate-admin.php:332 inc/misticgate-gate.php:834
-#: inc/misticgate-gate.php:835
+#: inc/misticgate-admin.php:333 inc/misticgate-gate.php:947
+#: inc/misticgate-gate.php:948
 msgid "Your session has expired"
 msgstr "La tua sessione è scaduta"
 
-#: inc/misticgate-admin.php:333 inc/misticgate-gate.php:834
+#: inc/misticgate-admin.php:334 inc/misticgate-gate.php:947
 msgid ""
-"Open the WordPress login page from your saved MisticGate gate URL and log in "
+"Use your MisticGate bookmark to open the WordPress login page and log in "
 "again."
 msgstr ""
-"Apri la pagina di accesso di WordPress dall’URL del varco MisticGate salvato "
-"ed effettua di nuovo l’accesso."
+"Apri la pagina di accesso di WordPress dal segnalibro di MisticGate e "
+"accedi di nuovo."
 
-#: inc/misticgate-admin.php:351 inc/misticgate-admin.php:368
-#: inc/misticgate-admin.php:624 inc/misticgate-admin.php:674
+#: inc/misticgate-admin.php:352 inc/misticgate-admin.php:369
+#: inc/misticgate-admin.php:666 inc/misticgate-admin.php:716
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: inc/misticgate-admin.php:405
+#: inc/misticgate-admin.php:406
 msgid "Save the gate URL as a bookmark, then enable MisticGate."
 msgstr "Salva l’URL del varco tra i segnalibri, quindi abilita MisticGate."
 
-#: inc/misticgate-admin.php:405 inc/misticgate-admin.php:443
+#: inc/misticgate-admin.php:406 inc/misticgate-admin.php:429
+#: inc/misticgate-admin.php:451
 msgid "Open settings"
 msgstr "Apri le impostazioni"
 
-#: inc/misticgate-admin.php:421
+#: inc/misticgate-admin.php:422
 msgid ""
 "Protection is paused by MISTICGATE_DISABLE. Saved settings have not changed."
 msgstr ""
-"La protezione è sospesa da MISTICGATE_DISABLE. Le impostazioni salvate non "
-"sono state modificate."
+"MISTICGATE_DISABLE sospende temporaneamente la protezione. Le impostazioni"
+" salvate restano invariate."
 
-#: inc/misticgate-admin.php:430
+#: inc/misticgate-admin.php:429
+msgid ""
+"The saved gate settings are damaged. This gate stays closed until you switch "
+"to a new gate URL."
+msgstr ""
+"Le impostazioni salvate del varco sono danneggiate. Il varco resta chiuso "
+"finché non passi a un nuovo URL del varco."
+
+#: inc/misticgate-admin.php:438
 msgid "Some sites in this network are not protected by MisticGate."
 msgstr "Alcuni siti di questo network non sono protetti da MisticGate."
 
-#: inc/misticgate-admin.php:433
+#: inc/misticgate-admin.php:441
 msgid "Review protection"
 msgstr "Verifica la protezione"
 
-#: inc/misticgate-admin.php:433
+#: inc/misticgate-admin.php:441
 msgid "Open network plugins"
 msgstr "Apri i plugin del network"
 
-#: inc/misticgate-admin.php:435
+#: inc/misticgate-admin.php:443
 msgid ""
 "Activate MisticGate on the main site or for the network to open network "
 "settings."
 msgstr ""
-"Attiva MisticGate sul sito principale o sul network per aprire le "
-"impostazioni del network."
+"Per aprire le impostazioni del network, attiva MisticGate sul sito "
+"principale o per l’intero network."
 
-#: inc/misticgate-admin.php:441
+#: inc/misticgate-admin.php:449
 msgid "This site's login page is not protected by MisticGate."
 msgstr "La pagina di accesso di questo sito non è protetta da MisticGate."
 
-#: inc/misticgate-admin.php:457 inc/misticgate-admin.php:1779
+#: inc/misticgate-admin.php:493 inc/misticgate-admin.php:1885
 msgid "You are not allowed to manage MisticGate."
 msgstr "Non hai i permessi per gestire MisticGate."
 
-#: inc/misticgate-admin.php:485 inc/misticgate-admin.php:1684
-#: inc/misticgate-admin.php:1763
+#: inc/misticgate-admin.php:521 inc/misticgate-admin.php:1790
+#: inc/misticgate-admin.php:1869
 msgid "You are not allowed to manage MisticGate network settings."
 msgstr ""
 "Non hai i permessi per gestire le impostazioni del network di MisticGate."
 
-#: inc/misticgate-admin.php:502
+#: inc/misticgate-admin.php:538
 msgid "This site is no longer available in this network."
 msgstr "Questo sito non è più disponibile in questo network."
 
-#: inc/misticgate-admin.php:512 inc/misticgate-admin.php:1767
+#: inc/misticgate-admin.php:548 inc/misticgate-admin.php:1873
 msgid ""
 "This site is not ready. Finish creating or restoring it in WordPress before "
 "configuring MisticGate."
@@ -150,91 +168,98 @@ msgstr ""
 "Questo sito non è pronto. Completa la creazione o il ripristino in WordPress "
 "prima di configurare MisticGate."
 
-#: inc/misticgate-admin.php:574 inc/misticgate-admin.php:616
-#: inc/misticgate-admin.php:898
+#: inc/misticgate-admin.php:612 inc/misticgate-admin.php:658
+#: inc/misticgate-admin.php:947
 msgid "Network gate"
 msgstr "Varco del network"
 
-#: inc/misticgate-admin.php:575
+#: inc/misticgate-admin.php:613
 msgid "Manage the network gate and site gates."
 msgstr "Gestisci il varco del network e i varchi dei siti."
 
-#: inc/misticgate-admin.php:586
+#: inc/misticgate-admin.php:624
 msgid "Site gates"
 msgstr "Varchi dei siti"
 
-#: inc/misticgate-admin.php:590
+#: inc/misticgate-admin.php:628
 msgid "Add a site gate only when a separate bookmark is needed."
-msgstr "Aggiungi un varco del sito solo quando serve un segnalibro separato."
+msgstr ""
+"Aggiungi un varco per il singolo sito solo se serve un segnalibro "
+"separato."
 
-#: inc/misticgate-admin.php:592
+#: inc/misticgate-admin.php:630
 msgid ""
 "Enable a site gate for each site that is not protected by the network gate."
 msgstr ""
 "Abilita un varco del sito per ogni sito non protetto dal varco del network."
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Site"
 msgstr "Sito"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Protection"
 msgstr "Protezione"
 
-#: inc/misticgate-admin.php:598
+#: inc/misticgate-admin.php:636
 msgid "Action"
 msgstr "Azione"
 
-#: inc/misticgate-admin.php:601
+#: inc/misticgate-admin.php:639
 msgid "No sites found."
 msgstr "Nessun sito trovato."
 
-#: inc/misticgate-admin.php:612
+#: inc/misticgate-admin.php:652
 msgid "Site not ready"
 msgstr "Sito non pronto"
 
-#: inc/misticgate-admin.php:614 inc/misticgate-admin.php:778
-#: inc/misticgate-admin.php:900
+#: inc/misticgate-admin.php:654 inc/misticgate-admin.php:821
+#: inc/misticgate-admin.php:949
 msgid "Protection paused"
 msgstr "Protezione sospesa"
 
-#: inc/misticgate-admin.php:616 inc/misticgate-admin.php:897
-msgid "Network + site gate"
-msgstr "Varco del network + del sito"
+#: inc/misticgate-admin.php:656 inc/misticgate-admin.php:823
+#: inc/misticgate-admin.php:951
+msgid "Settings damaged"
+msgstr "Impostazioni danneggiate"
 
-#: inc/misticgate-admin.php:618 inc/misticgate-admin.php:897
-#: inc/misticgate-admin.php:911
+#: inc/misticgate-admin.php:658 inc/misticgate-admin.php:946
+msgid "Network and site gates"
+msgstr "Varco del network e varco del sito"
+
+#: inc/misticgate-admin.php:660 inc/misticgate-admin.php:946
+#: inc/misticgate-admin.php:963
 msgid "Site gate"
 msgstr "Varco del sito"
 
-#: inc/misticgate-admin.php:618 inc/misticgate-admin.php:898
+#: inc/misticgate-admin.php:660 inc/misticgate-admin.php:947
 msgid "Not protected"
 msgstr "Non protetto"
 
-#: inc/misticgate-admin.php:642
+#: inc/misticgate-admin.php:684
 msgid "Previous"
 msgstr "Precedente"
 
-#: inc/misticgate-admin.php:643
+#: inc/misticgate-admin.php:685
 msgid "Next"
 msgstr "Successivo"
 
-#: inc/misticgate-admin.php:654 inc/misticgate-admin.php:944
+#: inc/misticgate-admin.php:696 inc/misticgate-admin.php:998
 msgid ""
 "HTTPS is not enabled. Use HTTPS before enabling MisticGate on a public site."
 msgstr ""
 "HTTPS non è abilitato. Usa HTTPS prima di abilitare MisticGate su un sito "
 "pubblico."
 
-#: inc/misticgate-admin.php:675 inc/misticgate-admin.php:694
+#: inc/misticgate-admin.php:717 inc/misticgate-admin.php:736
 msgid "Readme"
-msgstr "Readme"
+msgstr "Leggimi"
 
-#: inc/misticgate-admin.php:702
+#: inc/misticgate-admin.php:744
 msgid "Keep the standard login URL"
 msgstr "Mantieni l’URL di accesso standard"
 
-#: inc/misticgate-admin.php:703
+#: inc/misticgate-admin.php:745
 msgid ""
 "MisticGate protects the standard WordPress login URL without changing it. Do "
 "not combine it with plugins or server rules that change or hide the login "
@@ -246,31 +271,31 @@ msgstr ""
 "nascondono l’URL di accesso. MisticGate non può proteggere un URL di accesso "
 "modificato e la combinazione può impedirti di accedere."
 
-#: inc/misticgate-admin.php:705
+#: inc/misticgate-admin.php:747
 msgid "If you cannot log in"
 msgstr "Se non riesci ad accedere"
 
-#: inc/misticgate-admin.php:706
+#: inc/misticgate-admin.php:748
 msgid ""
 "If you lost the gate URL, your bookmark stopped working after a domain or "
 "path change, or MisticGate cannot read its settings from the database, the "
 "recovery steps are the same."
 msgstr ""
-"Che tu abbia perso l’URL del varco, che il segnalibro non funzioni più dopo "
-"un cambio di dominio o di percorso, o che MisticGate non riesca a leggere le "
-"impostazioni dal database, i passaggi per il ripristino sono gli stessi."
+"La procedura di ripristino è la stessa se hai perso l’URL del varco, se il"
+" segnalibro non funziona più dopo una modifica al dominio o al percorso "
+"oppure se MisticGate non riesce a leggere le impostazioni dal database."
 
 #. translators: %s: PHP code to add to wp-config.php.
-#: inc/misticgate-admin.php:712
+#: inc/misticgate-admin.php:754
 #, php-format
 msgid "Add %s to wp-config.php."
 msgstr "Aggiungi %s a wp-config.php."
 
-#: inc/misticgate-admin.php:717
+#: inc/misticgate-admin.php:759
 msgid "Log in from the standard login page."
 msgstr "Accedi dalla pagina di accesso standard."
 
-#: inc/misticgate-admin.php:718
+#: inc/misticgate-admin.php:760
 msgid ""
 "Open the MisticGate settings, copy the gate URL or change it, and save it as "
 "a bookmark."
@@ -278,11 +303,11 @@ msgstr ""
 "Apri le impostazioni di MisticGate, copia o cambia l’URL del varco e salvalo "
 "tra i segnalibri."
 
-#: inc/misticgate-admin.php:719
+#: inc/misticgate-admin.php:761
 msgid "Remove the line from wp-config.php to turn protection back on."
 msgstr "Rimuovi la riga da wp-config.php per abilitare di nuovo la protezione."
 
-#: inc/misticgate-admin.php:721
+#: inc/misticgate-admin.php:763
 msgid ""
 "You cannot open this page while you are locked out. Write these steps down "
 "somewhere you can find them."
@@ -290,36 +315,36 @@ msgstr ""
 "Non puoi aprire questa pagina quando non riesci ad accedere. Annota questi "
 "passaggi in un posto dove potrai ritrovarli."
 
-#: inc/misticgate-admin.php:723
+#: inc/misticgate-admin.php:765
 msgid "When your session expires"
 msgstr "Quando la sessione scade"
 
-#: inc/misticgate-admin.php:724
+#: inc/misticgate-admin.php:766
 msgid ""
 "Keep the page open so you do not lose unsaved work. Open your gate bookmark "
 "in a new tab, log in there, then return to the original tab."
 msgstr ""
 "Lascia aperta la pagina per non perdere il lavoro non salvato. Apri il "
-"segnalibro del varco in una nuova scheda, accedi lì e poi torna alla scheda "
-"originale."
+"segnalibro del varco in una nuova scheda, accedi da lì e poi torna alla "
+"scheda iniziale."
 
-#: inc/misticgate-admin.php:726
+#: inc/misticgate-admin.php:768
 msgid "Changing the gate URL"
 msgstr "Cambiare l’URL del varco"
 
-#: inc/misticgate-admin.php:727
+#: inc/misticgate-admin.php:769
 msgid ""
-"Save the new URL as a bookmark before you switch. The current URL keeps "
-"working until you switch, and stops working after that."
+"Bookmark the new URL before you switch. The current URL will stop working as "
+"soon as you switch."
 msgstr ""
-"Salva il nuovo URL tra i segnalibri prima di passare a esso. L’URL attuale "
-"funziona finché non passi a quello nuovo, poi smette di funzionare."
+"Salva il nuovo URL tra i segnalibri prima di effettuare il passaggio. Da "
+"quel momento l’URL attuale non funzionerà più."
 
-#: inc/misticgate-admin.php:729
+#: inc/misticgate-admin.php:771
 msgid "Keep the gate URL private"
 msgstr "Mantieni privato l’URL del varco"
 
-#: inc/misticgate-admin.php:730
+#: inc/misticgate-admin.php:772
 msgid ""
 "Anyone with the gate URL can reach the login page. Do not share it, post it, "
 "or show it in screenshots. It can also appear in browser history and in "
@@ -330,147 +355,149 @@ msgstr ""
 "comparire anche nella cronologia del browser e nei log di accesso di server, "
 "CDN o firewall."
 
-#: inc/misticgate-admin.php:732
+#: inc/misticgate-admin.php:774
 msgid "Deactivating and deleting"
 msgstr "Disattivazione ed eliminazione"
 
-#: inc/misticgate-admin.php:733
+#: inc/misticgate-admin.php:775
 msgid ""
 "Deactivating MisticGate keeps its settings. Deleting it removes all of its "
 "settings, including the gate URL. If you install it again, set up the gate "
 "again with a new URL."
 msgstr ""
-"Disattivando MisticGate le impostazioni vengono mantenute. Eliminandolo "
-"vengono rimosse tutte le impostazioni, compreso l’URL del varco. Se lo "
-"installi di nuovo, configura di nuovo il varco con un nuovo URL."
+"Se disattivi MisticGate, le impostazioni vengono conservate. Se lo "
+"elimini, vengono rimosse tutte le sue impostazioni, compreso l’URL del "
+"varco. Se lo reinstalli, configura nuovamente il varco con un nuovo URL."
 
-#: inc/misticgate-admin.php:735
+#: inc/misticgate-admin.php:777
 msgid "Recommended setup"
 msgstr "Configurazione consigliata"
 
-#: inc/misticgate-admin.php:736
+#: inc/misticgate-admin.php:778
 msgid "MisticGate is the first layer, not the only one. Combine it with:"
 msgstr ""
 "MisticGate è il primo livello di protezione, non l’unico. Combinalo con:"
 
-#: inc/misticgate-admin.php:738
+#: inc/misticgate-admin.php:780
 msgid ""
 "Two-factor authentication (2FA) from a security or 2FA plugin, especially "
 "for administrators."
 msgstr ""
-"L’autenticazione a due fattori (2FA) di un plugin di sicurezza o per la 2FA, "
-"soprattutto per gli amministratori."
+"L’autenticazione a due fattori (2FA) tramite un plugin di sicurezza o un "
+"plugin per la 2FA, soprattutto per gli amministratori."
 
-#: inc/misticgate-admin.php:739
+#: inc/misticgate-admin.php:781
 msgid ""
 "A login challenge, such as a math question or CAPTCHA, from a security "
 "plugin."
 msgstr ""
-"Una verifica all’accesso, come una domanda di matematica o un CAPTCHA, di un "
-"plugin di sicurezza."
+"Una verifica durante l’accesso tramite un plugin di sicurezza, ad esempio "
+"un quesito matematico o un CAPTCHA."
 
-#: inc/misticgate-admin.php:740
+#: inc/misticgate-admin.php:782
 msgid "HTTPS and strong, unique passwords."
 msgstr "HTTPS e password robuste e uniche."
 
-#: inc/misticgate-admin.php:741
+#: inc/misticgate-admin.php:783
 msgid "Updates for WordPress, themes, and plugins."
 msgstr "Gli aggiornamenti di WordPress, dei temi e dei plugin."
 
-#: inc/misticgate-admin.php:745
+#: inc/misticgate-admin.php:787
 msgid "Multisite"
-msgstr "Multisite"
+msgstr "Multisito"
 
-#: inc/misticgate-admin.php:747
+#: inc/misticgate-admin.php:789
 msgid ""
 "The network setting for logged-in users applies to every site that the "
 "network gate protects. It lists only the roles registered on the main site."
 msgstr ""
-"L’impostazione del network per gli utenti connessi si applica a tutti i siti "
-"protetti dal varco del network. Elenca solo i ruoli registrati sul sito "
-"principale."
+"L’impostazione del network per gli utenti connessi si applica a tutti i "
+"siti protetti dal varco del network. Nell’elenco compaiono solo i ruoli "
+"registrati sul sito principale."
 
-#: inc/misticgate-admin.php:748
+#: inc/misticgate-admin.php:790
 msgid ""
 "A site with a mapped domain may need its own site gate, because gate cookies "
 "do not reach other domains."
 msgstr ""
-"Un sito con un dominio mappato potrebbe aver bisogno di un proprio varco del "
-"sito, perché i cookie del varco non raggiungono altri domini."
+"Un sito con un dominio mappato potrebbe avere bisogno di un varco "
+"dedicato, perché i cookie del varco non vengono inviati ad altri domini."
 
-#: inc/misticgate-admin.php:774
+#: inc/misticgate-admin.php:817
 msgid "Protecting all login pages"
 msgstr "Protegge tutte le pagine di accesso"
 
-#: inc/misticgate-admin.php:774
-msgid "Protecting main login page"
-msgstr "Protegge la pagina di accesso principale"
+#: inc/misticgate-admin.php:817
+msgid "Protecting the main site's login page"
+msgstr "Protegge la pagina di accesso del sito principale"
 
-#: inc/misticgate-admin.php:775
+#: inc/misticgate-admin.php:818
 msgid "Disabled"
 msgstr "Disabilitato"
 
-#: inc/misticgate-admin.php:780
+#: inc/misticgate-admin.php:826
 msgid "Network activation required"
-msgstr "Attivazione nel network richiesta"
+msgstr "È richiesta l’attivazione per il network"
 
-#: inc/misticgate-admin.php:790
+#: inc/misticgate-admin.php:836
 msgid "Network gate URL"
 msgstr "URL del varco del network"
 
-#: inc/misticgate-admin.php:791
+#: inc/misticgate-admin.php:837
 msgid "This URL opens the WordPress login page."
 msgstr "Questo URL apre la pagina di accesso di WordPress."
 
-#: inc/misticgate-admin.php:799 inc/misticgate-admin.php:1692
+#: inc/misticgate-admin.php:845 inc/misticgate-admin.php:1798
 msgid ""
 "Activate MisticGate for the network to protect login pages on all sites."
 msgstr ""
 "Attiva MisticGate nel network per proteggere le pagine di accesso di tutti i "
 "siti."
 
-#: inc/misticgate-admin.php:803
+#: inc/misticgate-admin.php:849 inc/misticgate-admin.php:1123
 msgid "Could not create a secure gate URL. Reload the page and try again."
 msgstr ""
-"Impossibile creare un URL del varco sicuro. Ricarica la pagina e riprova."
+"Impossibile creare un URL sicuro per il varco. Ricarica la pagina e "
+"riprova."
 
-#: inc/misticgate-admin.php:805 inc/misticgate-admin.php:969
+#: inc/misticgate-admin.php:851 inc/misticgate-admin.php:1023
 msgid "Copy this URL and save it as a bookmark."
 msgstr "Copia questo URL e salvalo tra i segnalibri."
 
-#: inc/misticgate-admin.php:816
+#: inc/misticgate-admin.php:859
 msgid "Protect login pages on all sites"
 msgstr "Proteggi le pagine di accesso di tutti i siti"
 
-#: inc/misticgate-admin.php:817 inc/misticgate-admin.php:976
+#: inc/misticgate-admin.php:860 inc/misticgate-admin.php:1030
 msgid "I saved this URL as a bookmark"
 msgstr "Ho salvato questo URL tra i segnalibri"
 
-#: inc/misticgate-admin.php:818
+#: inc/misticgate-admin.php:861
 msgid "Enable network gate"
 msgstr "Abilita il varco del network"
 
-#: inc/misticgate-admin.php:825 inc/misticgate-admin.php:1007
+#: inc/misticgate-admin.php:868 inc/misticgate-admin.php:1061
 msgid "Change URL"
 msgstr "Cambia URL"
 
-#: inc/misticgate-admin.php:832
+#: inc/misticgate-admin.php:875
 msgid ""
-"Disable the network gate? Login-page protection from this gate will end. "
+"Disable the network gate? It will stop protecting the login pages it covers. "
 "Site gates will not change."
 msgstr ""
-"Disabilitare il varco del network? La protezione della pagina di accesso "
-"fornita da questo varco terminerà. I varchi dei siti non verranno modificati."
+"Vuoi disabilitare il varco del network? Il varco smetterà di proteggere le"
+" pagine di accesso a cui si applica. I varchi dei siti resteranno "
+"invariati."
 
-#: inc/misticgate-admin.php:832
+#: inc/misticgate-admin.php:875
 msgid "Disable network gate"
 msgstr "Disabilita il varco del network"
 
-#: inc/misticgate-admin.php:843
+#: inc/misticgate-admin.php:890
 msgid "New network gate URL"
 msgstr "Nuovo URL del varco del network"
 
-#: inc/misticgate-admin.php:844 inc/misticgate-admin.php:1023
+#: inc/misticgate-admin.php:891 inc/misticgate-admin.php:1077
 msgid ""
 "Save the new URL as a bookmark. The current URL will keep working until you "
 "switch."
@@ -478,38 +505,41 @@ msgstr ""
 "Salva il nuovo URL tra i segnalibri. L’URL attuale continuerà a funzionare "
 "finché non passerai a quello nuovo."
 
-#: inc/misticgate-admin.php:845 inc/misticgate-admin.php:1024
+#: inc/misticgate-admin.php:892 inc/misticgate-admin.php:1078
+#: inc/misticgate-admin.php:1126
 msgid "Copy new URL"
 msgstr "Copia il nuovo URL"
 
-#: inc/misticgate-admin.php:854 inc/misticgate-admin.php:1031
+#: inc/misticgate-admin.php:901 inc/misticgate-admin.php:1085
+#: inc/misticgate-admin.php:1139
 msgid "I saved the new URL as a bookmark"
 msgstr "Ho salvato il nuovo URL tra i segnalibri"
 
-#: inc/misticgate-admin.php:855 inc/misticgate-admin.php:1032
+#: inc/misticgate-admin.php:902 inc/misticgate-admin.php:1086
+#: inc/misticgate-admin.php:1140
 msgid "Switch to new URL"
 msgstr "Passa al nuovo URL"
 
-#: inc/misticgate-admin.php:865 inc/misticgate-admin.php:1040
+#: inc/misticgate-admin.php:912 inc/misticgate-admin.php:1094
 msgid "Cancel"
 msgstr "Annulla"
 
-#: inc/misticgate-admin.php:906
+#: inc/misticgate-admin.php:958
 msgid "Back to site list"
 msgstr "Torna all’elenco dei siti"
 
-#: inc/misticgate-admin.php:915
+#: inc/misticgate-admin.php:967
 msgid "This URL opens this site's login page."
 msgstr "Questo URL apre la pagina di accesso di questo sito."
 
-#: inc/misticgate-admin.php:928
+#: inc/misticgate-admin.php:980
 msgid ""
 "MisticGate is not active on this site. Activate it to apply these settings."
 msgstr ""
 "MisticGate non è attivo su questo sito. Attivalo per applicare queste "
 "impostazioni."
 
-#: inc/misticgate-admin.php:931
+#: inc/misticgate-admin.php:983
 msgid ""
 "This site's login page is protected by the network gate. Add a site gate "
 "only if you need a separate bookmark for this site."
@@ -518,188 +548,203 @@ msgstr ""
 "Aggiungi un varco del sito solo se ti serve un segnalibro separato per "
 "questo sito."
 
-#: inc/misticgate-admin.php:935
+#: inc/misticgate-admin.php:989
 msgid "Could not create a secure gate URL"
-msgstr "Impossibile creare un URL del varco sicuro"
+msgstr "Impossibile creare un URL sicuro per il varco"
 
-#: inc/misticgate-admin.php:935
+#: inc/misticgate-admin.php:989
 msgid "The site gate is still disabled. Reload the page and try again."
 msgstr "Il varco del sito è ancora disabilitato. Ricarica la pagina e riprova."
 
-#: inc/misticgate-admin.php:968
+#: inc/misticgate-admin.php:1022
 msgid "Set up site gate"
 msgstr "Configura il varco del sito"
 
-#: inc/misticgate-admin.php:977
+#: inc/misticgate-admin.php:1031
 msgid "Enable site gate"
 msgstr "Abilita il varco del sito"
 
-#: inc/misticgate-admin.php:1001
+#: inc/misticgate-admin.php:1055
 msgid "Site gate URL"
 msgstr "URL del varco del sito"
 
-#: inc/misticgate-admin.php:1002
+#: inc/misticgate-admin.php:1056
 msgid "Use this bookmark to open this site's login page."
 msgstr "Usa questo segnalibro per aprire la pagina di accesso di questo sito."
 
-#: inc/misticgate-admin.php:1012
+#: inc/misticgate-admin.php:1066
 msgid ""
 "Disable this site gate? This bookmark will stop working. Network protection "
 "will not change."
 msgstr ""
-"Disabilitare questo varco del sito? Questo segnalibro smetterà di "
-"funzionare. La protezione del network non cambierà."
+"Vuoi disabilitare il varco di questo sito? Il segnalibro non funzionerà "
+"più. La protezione del network resterà invariata."
 
-#: inc/misticgate-admin.php:1012
+#: inc/misticgate-admin.php:1066
 msgid "Disable site gate"
 msgstr "Disabilita il varco del sito"
 
-#: inc/misticgate-admin.php:1022
+#: inc/misticgate-admin.php:1076
 msgid "New site gate URL"
 msgstr "Nuovo URL del varco del sito"
 
-#: inc/misticgate-admin.php:1066
+#: inc/misticgate-admin.php:1121
+msgid "The saved gate settings are damaged"
+msgstr "Le impostazioni salvate del varco sono danneggiate"
+
+#: inc/misticgate-admin.php:1125
+msgid ""
+"This gate stays closed to protect the login page. Save the new URL as a "
+"bookmark, then switch to it."
+msgstr ""
+"Per proteggere la pagina di accesso, questo varco resta chiuso. Salva il "
+"nuovo URL tra i segnalibri e poi conferma il passaggio."
+
+#: inc/misticgate-admin.php:1166
 msgid "Logged-in users"
 msgstr "Utenti connessi"
 
-#: inc/misticgate-admin.php:1067
+#: inc/misticgate-admin.php:1167
 msgid ""
-"Logged-in administrators can open the login page without the gate. Other "
-"logged-in users must pass the gate unless you allow their role."
+"Logged-in administrators can open the login page without going through the "
+"gate. Other logged-in users can skip the gate only if you select their role."
 msgstr ""
 "Gli amministratori connessi possono aprire la pagina di accesso senza "
-"passare dal varco. Gli altri utenti connessi devono passare dal varco, a "
-"meno che tu non consenta il loro ruolo."
+"passare dal varco. Gli altri utenti connessi possono evitare il varco solo"
+" se selezioni il loro ruolo."
 
-#: inc/misticgate-admin.php:1069
+#: inc/misticgate-admin.php:1169
 msgid "The network gate setting for logged-in users applies to this site."
 msgstr ""
 "A questo sito si applica l’impostazione del varco del network per gli utenti "
 "connessi."
 
-#: inc/misticgate-admin.php:1072
+#: inc/misticgate-admin.php:1172
 msgid "This setting applies to every site that the network gate protects."
 msgstr ""
 "Questa impostazione si applica a tutti i siti protetti dal varco del network."
 
-#: inc/misticgate-admin.php:1075
+#: inc/misticgate-admin.php:1175
 msgid "No other roles are available."
 msgstr "Non sono disponibili altri ruoli."
 
-#: inc/misticgate-admin.php:1088
-msgid "Roles allowed without the gate"
-msgstr "Ruoli consentiti senza il varco"
+#: inc/misticgate-admin.php:1188
+msgid "Roles that can skip the gate"
+msgstr "Ruoli che possono accedere senza passare dal varco"
 
-#: inc/misticgate-admin.php:1093
+#: inc/misticgate-admin.php:1193
 msgid "Save"
 msgstr "Salva"
 
-#: inc/misticgate-admin.php:1097
-msgid "When a session expires, every user must pass the gate again."
+#: inc/misticgate-admin.php:1197
+msgid ""
+"When your session expires, you must use the gate again, regardless of your "
+"role."
 msgstr ""
-"Quando una sessione scade, ogni utente deve passare di nuovo dal varco."
+"Quando scade la tua sessione, devi passare di nuovo dal varco, "
+"indipendentemente dal tuo ruolo."
 
-#: inc/misticgate-admin.php:1130
+#: inc/misticgate-admin.php:1230
 msgid "Gate URL"
 msgstr "URL del varco"
 
-#: inc/misticgate-admin.php:1225
+#: inc/misticgate-admin.php:1325
 msgid "Site gate enabled."
 msgstr "Varco del sito abilitato."
 
-#: inc/misticgate-admin.php:1226
+#: inc/misticgate-admin.php:1326
 msgid "Site gate disabled. Network protection was not changed."
 msgstr ""
 "Varco del sito disabilitato. La protezione del network non è stata "
 "modificata."
 
-#: inc/misticgate-admin.php:1227
+#: inc/misticgate-admin.php:1327
 msgid "New URL created. The current URL still works until you switch."
 msgstr ""
 "Nuovo URL creato. L’URL attuale funziona ancora finché non passi a quello "
 "nuovo."
 
-#: inc/misticgate-admin.php:1228
+#: inc/misticgate-admin.php:1328
 msgid "New URL enabled. The previous URL no longer works."
 msgstr "Nuovo URL abilitato. L’URL precedente non funziona più."
 
-#: inc/misticgate-admin.php:1229 inc/misticgate-admin.php:1258
-msgid "URL change cancelled."
+#: inc/misticgate-admin.php:1329 inc/misticgate-admin.php:1358
+msgid "URL change canceled."
 msgstr "Modifica dell’URL annullata."
 
-#: inc/misticgate-admin.php:1230 inc/misticgate-admin.php:1259
-msgid "Setting for logged-in users saved."
-msgstr "Impostazione per gli utenti connessi salvata."
+#: inc/misticgate-admin.php:1330 inc/misticgate-admin.php:1359
+msgid "Settings for logged-in users saved."
+msgstr "Impostazioni per gli utenti connessi salvate."
 
-#: inc/misticgate-admin.php:1231 inc/misticgate-admin.php:1260
+#: inc/misticgate-admin.php:1331 inc/misticgate-admin.php:1360
 msgid "Confirm that you saved the URL as a bookmark."
 msgstr "Conferma di aver salvato l’URL tra i segnalibri."
 
-#: inc/misticgate-admin.php:1232 inc/misticgate-admin.php:1261
+#: inc/misticgate-admin.php:1332 inc/misticgate-admin.php:1361
 msgid "Could not complete the action. Reload the page and try again."
 msgstr "Impossibile completare l’azione. Ricarica la pagina e riprova."
 
-#: inc/misticgate-admin.php:1233 inc/misticgate-admin.php:1262
+#: inc/misticgate-admin.php:1333 inc/misticgate-admin.php:1362
 msgid "Could not create a secure URL. No settings were changed."
 msgstr ""
 "Impossibile creare un URL sicuro. Nessuna impostazione è stata modificata."
 
-#: inc/misticgate-admin.php:1234
+#: inc/misticgate-admin.php:1334
 msgid ""
 "Could not save the settings. Another change may have been made. Reload the "
 "page and try again."
 msgstr ""
-"Impossibile salvare le impostazioni. Potrebbe essere stata effettuata "
-"un’altra modifica. Ricarica la pagina e riprova."
+"Impossibile salvare le impostazioni. Potrebbero essere già cambiate. "
+"Ricarica la pagina e riprova."
 
-#: inc/misticgate-admin.php:1254
+#: inc/misticgate-admin.php:1354
 msgid "Network gate enabled."
 msgstr "Varco del network abilitato."
 
-#: inc/misticgate-admin.php:1255
+#: inc/misticgate-admin.php:1355
 msgid "Network gate disabled. Site gates were not changed."
 msgstr ""
 "Varco del network disabilitato. I varchi dei siti non sono stati modificati."
 
-#: inc/misticgate-admin.php:1256
+#: inc/misticgate-admin.php:1356
 msgid ""
 "New network gate URL created. The current URL still works until you switch."
 msgstr ""
 "Nuovo URL del varco del network creato. L’URL attuale funziona ancora finché "
 "non passi a quello nuovo."
 
-#: inc/misticgate-admin.php:1257
+#: inc/misticgate-admin.php:1357
 msgid "New network gate URL enabled. The previous URL no longer works."
 msgstr ""
 "Nuovo URL del varco del network abilitato. L’URL precedente non funziona più."
 
-#: inc/misticgate-admin.php:1263
+#: inc/misticgate-admin.php:1363
 msgid ""
 "Could not save the network gate settings. Another change may have been made. "
 "Reload the page and try again."
 msgstr ""
-"Impossibile salvare le impostazioni del varco del network. Potrebbe essere "
-"stata effettuata un’altra modifica. Ricarica la pagina e riprova."
+"Impossibile salvare le impostazioni del varco del network. Potrebbero "
+"essere già cambiate. Ricarica la pagina e riprova."
 
-#: inc/misticgate-admin.php:1676 inc/misticgate-admin.php:1744
+#: inc/misticgate-admin.php:1782 inc/misticgate-admin.php:1850
 msgid "A POST request is required."
 msgstr "È necessaria una richiesta POST."
 
-#: inc/misticgate-admin.php:1872
+#: inc/misticgate-admin.php:1981
 msgid ""
 "The settings changed. Return to MisticGate settings and reload the page."
 msgstr ""
 "Le impostazioni sono cambiate. Torna alle impostazioni di MisticGate e "
 "ricarica la pagina."
 
-#: inc/misticgate-gate.php:576 inc/misticgate-network.php:602
+#: inc/misticgate-gate.php:672 inc/misticgate-network.php:805
 msgid "Taking you to the login page"
 msgstr "Reindirizzamento alla pagina di accesso"
 
-#: inc/misticgate-gate.php:583 inc/misticgate-network.php:609
+#: inc/misticgate-gate.php:677 inc/misticgate-network.php:810
 msgid "Taking you to the login page."
 msgstr "Reindirizzamento alla pagina di accesso in corso."
 
-#: inc/misticgate-gate.php:585 inc/misticgate-network.php:611
+#: inc/misticgate-gate.php:679 inc/misticgate-network.php:812
 msgid "Continue to the login page"
-msgstr "Continua alla pagina di accesso"
+msgstr "Vai alla pagina di accesso"

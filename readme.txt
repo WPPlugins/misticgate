@@ -1,31 +1,30 @@
 === MisticGate ===
 Contributors: misticuantum
 Tags: security, login security, brute force, hide login, login protection
-Requires at least: 6.4
-Tested up to: 7.1
+Requires at least: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-MisticGate puts a gate in front of your login page without changing its URL. Without the gate only you know, reaching the login page is very hard.
+MisticGate adds a private gate to your login page without changing its URL. The login page is hard to reach without your gate URL.
 
 == Description ==
 
 **Keep your login URL. Keep the bots out.**
 
-MisticGate™ places a private gate in front of the standard WordPress login page. You reach the login form from your gate bookmark. Brute-force bots never get that far.
+MisticGate™ places a private gate in front of the standard WordPress login page. Your bookmark takes you to the login form. Brute-force bots that go straight to the standard login URL never reach the form.
 
-As soon as you install MisticGate, the screen for setting your gate URL opens. After you bookmark it, check the box and enable the gate, and setup is complete.
+The first time you activate MisticGate on its own from the Plugins screen, its settings open automatically. Bookmark your gate URL, check the box to confirm, and enable the gate.
 
 = What MisticGate does =
 
 * Puts a private gate in front of your login page.
 * Administrators with a valid session skip the gate. You choose which other roles may skip it too.
 * Supports Multisite, with one gate for the whole network or a gate for each site.
-* After you pass through the gate with a single-use pass, reusing that pass returns a 404.
-* The gate URL is built so you can switch it periodically while you keep using the gate.
-* The settings screen also has documentation that explains recovery and more.
+* You can reuse your bookmark until you change your gate URL.
+* The Readme tab in the settings includes recovery instructions.
 
 = Recommended setup =
 
@@ -37,17 +36,17 @@ MisticGate is the first layer. We recommend combining it with:
 
 == Installation ==
 
-1. Install and activate MisticGate. The settings screen opens.
+1. Install and activate MisticGate. If its settings do not open automatically, select Settings under MisticGate on the Plugins screen.
 2. Copy the gate URL and save it as a bookmark.
 3. Confirm that you saved the bookmark, then enable the gate.
 
-From then on, log in from your bookmark.
+Use your bookmark each time you log in.
 
 == Frequently Asked Questions ==
 
 = I lost my gate URL. How do I log in? =
 
-Add `define( 'MISTICGATE_DISABLE', true );` to `wp-config.php` and log in. Check or change the URL in the MisticGate settings, then remove the line.
+Add `define( 'MISTICGATE_DISABLE', true );` to `wp-config.php` and log in. In the MisticGate settings, check or change the gate URL and bookmark it. Then remove the line to turn protection back on.
 
 = Can I use MisticGate with a plugin that changes the login URL? =
 
@@ -62,12 +61,22 @@ In the Readme tab of the MisticGate settings.
 1. Settings screen 1.
 2. Settings screen 2.
 
+== Upgrade Notice ==
+
+= 1.0.1 =
+Requires WordPress 6.8 or later. MisticGate 1.0.1 still supports PHP 7.4 or later. The next update will require PHP 8.3 or later. This release fixes gate bookmarks and keeps affected gates closed during recovery.
+
 == Changelog ==
+
+= 1.0.1 =
+* MisticGate now requires WordPress 6.8 or later.
+* MisticGate 1.0.1 still supports PHP 7.4 or later. The next release will require PHP 8.3 or later.
+* Revised the English text and updated all nine bundled translations.
+* Fixed: The gate bookmark now works on sites that use index.php in their permalinks.
+* Fixed: The gate bookmark now works when WordPress is installed in a directory with spaces or non-ASCII characters in its name.
+* Fixed: On Multisite, you can now switch the network gate from all sites to the main site only.
+* Changed: If a gate’s saved settings are corrupted, the gate remains closed until an administrator switches to a new gate URL.
+* Security hardening.
 
 = 1.0.0 =
 * Initial release.
-
-== Upgrade Notice ==
-
-= 1.0.0 =
-Initial release.

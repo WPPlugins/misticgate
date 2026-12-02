@@ -18,7 +18,7 @@ final class MisticGate {
 	const GATE_SLUG            = 'misticgate';
 	const GATE_QUERY_KEY       = 'misticgate';
 	const TICKET_TTL           = 120;
-	const PASS_TTL             = 1800;
+	const PASS_TTL             = 300;
 	const EXEMPT_CAPABILITY    = 'manage_options';
 
 	// Lifecycle and routing.
@@ -65,7 +65,7 @@ final class MisticGate {
 	 */
 	public static function ensure_settings() {
 		$current = self::read_stored_settings();
-		if ( null === $current || ( is_array( $current ) && self::is_valid_secret( isset( $current['secret'] ) ? $current['secret'] : '' ) ) ) {
+		if ( null === $current || self::is_damaged_settings( $current ) || ( is_array( $current ) && self::is_valid_secret( isset( $current['secret'] ) ? $current['secret'] : '' ) ) ) {
 			return;
 		}
 
@@ -101,8 +101,13 @@ final class MisticGate {
 	private static function insert_settings( $settings ) {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- add_option() updates an existing row on a duplicate key; first-time setup must never overwrite settings a concurrent request already created.
-		$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", self::OPTION_NAME, maybe_serialize( $settings ) ) );
+		$suppress = $wpdb->suppress_errors( true );
+		try {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- add_option() updates an existing row on a duplicate key; first-time setup must never overwrite settings a concurrent request already created.
+			$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", self::OPTION_NAME, maybe_serialize( $settings ) ) );
+		} finally {
+			$wpdb->suppress_errors( $suppress );
+		}
 		wp_cache_delete( self::OPTION_NAME, 'options' );
 		wp_cache_delete( 'alloptions', 'options' );
 		wp_cache_delete( 'notoptions', 'options' );
@@ -121,6 +126,7 @@ final class MisticGate {
 
 		$settings = self::get_settings();
 		if (
+			isset( $settings['damaged'] ) ||
 			! self::is_valid_secret( $candidate ) ||
 			! self::is_valid_secret( $settings['secret'] ) ||
 			! hash_equals( $settings['secret'], $candidate )
@@ -164,10 +170,11 @@ final class MisticGate {
 		$settings         = self::get_settings();
 		$network_settings = MisticGate_Network::get_settings();
 		$site_enabled     = $settings['enabled'] && self::is_valid_secret( $settings['secret'] );
+		$site_damaged     = isset( $settings['damaged'] );
 		$network_active   = is_multisite() && MisticGate_Network::protects_site( get_current_blog_id(), $network_settings );
 		$unavailable      = isset( $settings['unavailable'] ) || isset( $network_settings['unavailable'] );
 
-		if ( self::is_emergency_disabled() || ( ! $site_enabled && ! $network_active && ! $unavailable ) ) {
+		if ( self::is_emergency_disabled() || ( ! $site_enabled && ! $site_damaged && ! $network_active && ! $unavailable ) ) {
 			return;
 		}
 
@@ -251,6 +258,9 @@ final class MisticGate {
 		if ( null === $stored ) {
 			return self::normalize_settings( array() ) + array( 'unavailable' => true );
 		}
+		if ( self::is_damaged_settings( $stored ) ) {
+			return self::normalize_settings( $stored ) + array( 'damaged' => true );
+		}
 
 		return self::normalize_settings( $stored );
 	}
@@ -258,18 +268,81 @@ final class MisticGate {
 	/**
 	 * Reads the stored site settings from the database.
 	 *
-	 * @return mixed Stored value, false when the settings do not exist, or null when they could not be read.
+	 * @return mixed Stored value (the raw string when it does not unserialize to usable data), false when the settings do not exist, or null when they could not be read.
 	 */
 	private static function read_stored_settings() {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Authorization must use the committed value; a concurrent cache miss can restore an obsolete value to a shared object cache.
-		$stored = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", self::OPTION_NAME ) );
-		if ( null === $stored ) {
-			return '' === $wpdb->last_error ? false : null;
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", self::OPTION_NAME ) );
+		if ( '' !== $wpdb->last_error ) {
+			return null;
+		}
+		if ( ! is_object( $row ) ) {
+			return false;
 		}
 
-		return maybe_unserialize( $stored );
+		return self::unserialize_stored( $row->option_value );
+	}
+
+	/**
+	 * Unserializes a stored settings value, keeping the raw value when it does not unserialize to usable data.
+	 *
+	 * @param mixed $raw Raw database value.
+	 *
+	 * @return mixed Unserialized value, or the raw value as a string.
+	 */
+	public static function unserialize_stored( $raw ) {
+		$value = maybe_unserialize( $raw );
+		return false === $value || null === $value ? (string) $raw : $value;
+	}
+
+	/**
+	 * Checks whether stored settings exist but no longer show a usable gate state.
+	 *
+	 * @param mixed $stored Stored site or network settings.
+	 *
+	 * @return bool Whether the settings are damaged.
+	 */
+	public static function is_damaged_settings( $stored ) {
+		if ( false === $stored || null === $stored ) {
+			return false;
+		}
+		if ( ! is_array( $stored ) || ! isset( $stored['enabled'] ) || ! is_bool( $stored['enabled'] ) ) {
+			return true;
+		}
+
+		return $stored['enabled'] && ! self::is_valid_secret( isset( $stored['secret'] ) ? $stored['secret'] : '' );
+	}
+
+	/**
+	 * Prepares a replacement URL for damaged site settings while the login page stays closed.
+	 *
+	 * @return void
+	 */
+	public static function prepare_recovery() {
+		$stored = self::read_stored_settings();
+		if ( ! self::is_damaged_settings( $stored ) ) {
+			return;
+		}
+
+		$expected = self::normalize_settings( $stored );
+		if ( self::is_valid_secret( $expected['pending_secret'] ) ) {
+			return;
+		}
+
+		try {
+			$pending_secret = MisticGate_Token::generate_secret();
+		} catch ( Exception $exception ) {
+			return;
+		}
+
+		$settings                   = $expected;
+		$settings['enabled']        = true;
+		$settings['secret']         = '';
+		$settings['pending_secret'] = $pending_secret;
+		$settings['updated_at']     = time();
+		self::save_settings( $settings, $expected );
 	}
 
 	/**
@@ -379,7 +452,8 @@ final class MisticGate {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- A fresh snapshot is required for compare-and-swap; a cached value cannot authorize a settings write.
-		$stored = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPTION_NAME ) );
+		$row    = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPTION_NAME ) );
+		$stored = is_object( $row ) && '' === $wpdb->last_error ? $row->option_value : null;
 		if ( ! is_string( $stored ) || self::normalize_settings( maybe_unserialize( $stored ) ) !== $expected ) {
 			wp_cache_delete( self::OPTION_NAME, 'options' );
 			wp_cache_delete( 'alloptions', 'options' );
@@ -387,15 +461,20 @@ final class MisticGate {
 			return false;
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Match the complete old value atomically so a concurrent save cannot restore an obsolete URL; invalidate option caches below.
-		$updated = $wpdb->query(
-			$wpdb->prepare(
-				"UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND CAST(option_value AS BINARY) = CAST(%s AS BINARY)",
-				maybe_serialize( $settings ),
-				self::OPTION_NAME,
-				$stored
-			)
-		);
+		$suppress = $wpdb->suppress_errors( true );
+		try {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Match the complete old value atomically so a concurrent save cannot restore an obsolete URL; invalidate option caches below.
+			$updated = $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND CAST(option_value AS BINARY) = CAST(%s AS BINARY)",
+					maybe_serialize( $settings ),
+					self::OPTION_NAME,
+					$stored
+				)
+			);
+		} finally {
+			$wpdb->suppress_errors( $suppress );
+		}
 		wp_cache_delete( self::OPTION_NAME, 'options' );
 		wp_cache_delete( 'alloptions', 'options' );
 		wp_cache_delete( 'notoptions', 'options' );
@@ -452,7 +531,7 @@ final class MisticGate {
 			return false;
 		}
 		$settings = self::get_site_settings( $site_id );
-		return $settings['enabled'];
+		return $settings['enabled'] || isset( $settings['damaged'] );
 	}
 
 	/**
@@ -484,11 +563,23 @@ final class MisticGate {
 			$base_url = set_url_scheme( $base_url, $login_scheme );
 		}
 
-		if ( '' === (string) get_option( 'permalink_structure', '' ) ) {
+		if ( self::uses_query_gate_url( get_option( 'permalink_structure', '' ) ) ) {
 			return add_query_arg( self::GATE_QUERY_KEY, $secret, $base_url );
 		}
 
 		return trailingslashit( $base_url ) . self::GATE_SLUG . '/' . rawurlencode( $secret ) . '/';
+	}
+
+	/**
+	 * Checks whether gate URLs must use a query string for a permalink structure.
+	 *
+	 * @param mixed $permalink_structure Permalink structure.
+	 *
+	 * @return bool Whether the query form is required.
+	 */
+	public static function uses_query_gate_url( $permalink_structure ) {
+		$permalink_structure = is_string( $permalink_structure ) ? $permalink_structure : '';
+		return '' === $permalink_structure || 1 === preg_match( '#^/*index\.php#', $permalink_structure );
 	}
 
 	/**
@@ -706,7 +797,7 @@ final class MisticGate {
 			return '';
 		}
 
-		return sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+		return esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 	}
 
 	/**
@@ -733,8 +824,8 @@ final class MisticGate {
 	 */
 	private static function gate_candidate_from_request() {
 		$request_uri = self::request_uri();
-		$path        = wp_parse_url( $request_uri, PHP_URL_PATH );
-		$base_path   = wp_parse_url( site_url( '/' ), PHP_URL_PATH );
+		$path        = self::normalize_path( wp_parse_url( $request_uri, PHP_URL_PATH ) );
+		$base_path   = self::normalize_path( wp_parse_url( site_url( '/' ), PHP_URL_PATH ) );
 		$query_value = self::query_value( self::GATE_QUERY_KEY );
 
 		if ( null !== $query_value ) {
@@ -757,6 +848,25 @@ final class MisticGate {
 
 		$candidate = rtrim( substr( $path, strlen( $prefix ) ), '/' );
 		return false === strpos( $candidate, '/' ) ? $candidate : '';
+	}
+
+	/**
+	 * Decodes each segment of a URL path while keeping the segment boundaries.
+	 *
+	 * @param mixed $path URL path.
+	 *
+	 * @return string|null Normalized path, or null when the path is not a string.
+	 */
+	public static function normalize_path( $path ) {
+		if ( ! is_string( $path ) ) {
+			return null;
+		}
+
+		$segments = explode( '/', $path );
+		foreach ( $segments as $index => $segment ) {
+			$segments[ $index ] = str_replace( array( '%', '/' ), array( '%25', '%2F' ), rawurldecode( $segment ) );
+		}
+		return implode( '/', $segments );
 	}
 
 	/**
@@ -834,7 +944,7 @@ final class MisticGate {
 			if ( '1' === self::query_value( $key ) || '1' === $posted ) {
 				self::send_protective_headers();
 				wp_die(
-					'<h1>' . esc_html__( 'Your session has expired', 'misticgate' ) . '</h1><p>' . esc_html__( 'Open the WordPress login page from your saved MisticGate gate URL and log in again.', 'misticgate' ) . '</p>',
+					'<h1>' . esc_html__( 'Your session has expired', 'misticgate' ) . '</h1><p>' . esc_html__( 'Use your MisticGate bookmark to open the WordPress login page and log in again.', 'misticgate' ) . '</p>',
 					esc_html__( 'Your session has expired', 'misticgate' ),
 					array( 'response' => 200 )
 				);

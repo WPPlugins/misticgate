@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Small, dependency-free token helper.
  */
 final class MisticGate_Token {
+	// Invalidate passes issued with the previous 30-minute lifetime.
+	private const PASS_VERSION = 2;
+
 	// Token creation and verification.
 	/**
 	 * Generates a new random gate secret.
@@ -52,7 +55,7 @@ final class MisticGate_Token {
 		$nonce   = self::base64url_encode( random_bytes( 32 ) );
 		$expires = $now + $ttl;
 		$payload = array(
-			'v' => 1,
+			'v' => 'pass' === $type ? self::PASS_VERSION : 1,
 			't' => $type,
 			'e' => $expires,
 			'n' => $nonce,
@@ -129,8 +132,9 @@ final class MisticGate_Token {
 			return false;
 		}
 
+		$expected_version = 'pass' === $expected_type ? self::PASS_VERSION : 1;
 		if (
-			1 !== $payload['v'] ||
+			$expected_version !== $payload['v'] ||
 			$expected_type !== $payload['t'] ||
 			! is_int( $payload['e'] ) ||
 			$payload['e'] <= $now ||
